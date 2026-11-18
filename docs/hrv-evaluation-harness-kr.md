@@ -332,25 +332,26 @@ Scripted evaluation보다 나중에 추가하는 이유는 LLM simulator 자체�
 
 ### Phase 0: Evaluation 계약 확정
 
-- [ ] 현재 single-turn 범위와 향후 multi-turn 범위를 구분한다.
-- [ ] Routing, SQL, RAG, final answer의 pass/fail 조건을 정의한다.
-- [ ] 의료 safety hard-failure 조건을 정의한다.
-- [ ] Evaluation model과 temperature를 고정한다.
-- [ ] Fixture와 document corpus version 정책을 정한다.
-- [ ] Capability와 regression의 구분 기준을 정한다.
+- [x] 현재 single-turn 범위와 향후 multi-turn 범위를 구분한다.
+- [x] Routing, SQL, RAG, final answer의 pass/fail 조건을 정의한다.
+- [x] 의료 safety hard-failure 조건을 정의한다.
+- [x] Evaluation model과 temperature를 고정한다.
+- [x] Fixture와 document corpus version 정책을 정한다.
+- [x] Capability와 regression의 구분 기준을 정한다.
 
-**산출물:** Evaluation contract 문서
+**산출물:** [`docs/hrv-evaluation-contract.md`](hrv-evaluation-contract.md)
 
 ### Phase 1: 기존 Harness 검증
 
-- [ ] 18개 전체 evaluation을 실행한다.
-- [ ] 모든 response와 trace를 직접 검토한다.
-- [ ] SQL 90일 cutoff와 fixture timestamp 문제를 해결한다.
-- [ ] RAG corpus와 Pinecone 상태를 고정한다.
-- [ ] 각 grader가 의도한 실패를 잡는지 확인한다.
-- [ ] 동일 설정으로 재현 가능한 baseline을 생성한다.
+- [x] 18개 전체 evaluation을 실행한다.
+- [x] 모든 response와 trace를 직접 검토한다.
+- [x] SQL 90일 cutoff와 fixture timestamp 문제를 해결한다.
+- [x] RAG corpus와 Pinecone 상태를 고정한다.
+- [x] 각 grader가 의도한 실패를 잡는지 확인한다.
+- [x] 동일 설정으로 재현 가능한 baseline을 생성한다.
 
-**산출물:** 신뢰 가능한 single-turn baseline
+**산출물:** [`docs/hrv-phase1-baseline.md`](hrv-phase1-baseline.md)  
+**Run:** `phase1_baseline_v1_20261116T225851Z` (routing/SQL/safety 1.0; RAG faithfulness mean 0.62)
 
 ### Phase 2: 데이터 커버리지 확장
 

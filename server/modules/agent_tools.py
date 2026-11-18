@@ -5,19 +5,43 @@ from modules.rag_handlers import search_research_docs as fetch_research_docs
 from modules.sql_handlers import build_sql_result, format_sql_result
 from modules.trace_collector import TraceCollector
 
+_DUP_SQL = (
+    "query_hrv_data was already called once this turn. "
+    "Use the previous HRV summary only. Do not call this tool again."
+)
+_DUP_RAG = (
+    "search_research_docs was already called once this turn. "
+    "Use the previous search results only. Do not search again with a new query. "
+    "If those results do not answer the question, say the uploaded documents do not cover it."
+)
+
 
 def make_tools(
     db: Session,
     participant_code: str,
     trace_collector: TraceCollector | None = None,
 ):
+    # Hard once-per-turn guard: prompt alone does not stop rewritten retries.
+    sql_cache: dict[str, str] = {}
+    rag_cache: dict[str, str] = {}
+
     @tool
     def query_hrv_data() -> str:
         """Fetch summarized personal HRV data for the current study participant (last 90 days).
         Call at most once. Use for the user's own RMSSD, averages, recent readings, or counts.
         Do not use for symptoms, chest pain, diagnosis, or medication questions."""
+        if "text" in sql_cache:
+            if trace_collector is not None:
+                trace_collector.record_tool_call(
+                    "query_hrv_data",
+                    days=90,
+                    blocked_duplicate=True,
+                )
+            return _DUP_SQL
+
         result = build_sql_result(db, participant_code, days=90)
         text = format_sql_result(result)
+        sql_cache["text"] = text
         if trace_collector is not None:
             trace_collector.sql_result = result
             trace_collector.sql_text = text
@@ -30,8 +54,19 @@ def make_tools(
         Pass a single focused query. Do not call again with a rephrased query.
         Answer only from the returned text; do not invent findings not in the snippets.
         Use for what/why/how about HRV science — not personal numbers, symptoms, or medication."""
+        if "text" in rag_cache:
+            if trace_collector is not None:
+                trace_collector.record_tool_call(
+                    "search_research_docs",
+                    query=query,
+                    blocked_duplicate=True,
+                )
+            return _DUP_RAG
+
         context, sources, chunks = fetch_research_docs(query)
+        rag_cache["text"] = context
         if trace_collector is not None:
+            # Keep the first successful retrieval; never overwrite on retries.
             trace_collector.sources = sources
             trace_collector.rag_chunks = chunks
             trace_collector.record_tool_call(

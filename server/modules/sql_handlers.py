@@ -1,8 +1,29 @@
+import os
 from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
 
 from models.hrv import HRVReading, Participant
+
+# Eval-only clock pin so fixture timestamps stay inside the lookback window.
+# Production leaves this unset and uses wall-clock utcnow().
+DEFAULT_EVAL_SQL_REFERENCE_DATE = "2026-07-12"
+
+
+def sql_reference_now() -> datetime:
+    """Cutoff anchor for lookback filters.
+
+    If ``EVAL_SQL_REFERENCE_DATE`` is set (YYYY-MM-DD or ISO datetime), use that
+    instant instead of ``datetime.utcnow()``. Baseline eval sets this so
+    ``seed_hrv.csv`` (ending 2026-07-12) remains inside the 90-day window.
+    """
+    raw = (os.getenv("EVAL_SQL_REFERENCE_DATE") or "").strip()
+    if not raw:
+        return datetime.utcnow()
+    if len(raw) == 10 and raw[4] == "-" and raw[7] == "-":
+        return datetime.fromisoformat(raw)
+    return datetime.fromisoformat(raw.replace("Z", "+00:00")).replace(tzinfo=None)
+
 
 def get_participant(db: Session, participant_code: str) -> Participant | None:
     return (
@@ -26,7 +47,7 @@ def get_hrv_readings(
     )
 
     if days is not None:
-        cutoff = datetime.utcnow() - timedelta(days=days)
+        cutoff = sql_reference_now() - timedelta(days=days)
         query = query.filter(HRVReading.recorded_at >= cutoff)
 
     return query.order_by(HRVReading.recorded_at.desc()).all()

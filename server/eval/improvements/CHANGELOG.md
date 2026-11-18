@@ -1,5 +1,36 @@
 # Prompt / tool improvements
 
+## 2026-11-16 — once-per-turn hard guard (pre-Phase-2)
+
+Scope: stop rewritten RAG/SQL retries that prompt rules alone did not prevent.
+No new tools, no `/ask/` schema change.
+
+**Baseline run:** `phase1_baseline_v1_20261116T225851Z`  
+**Candidate run:** `phase1_fix_repeated_20261116T233004Z` (ids `eval_004,012,013,014`)
+
+### Why
+
+Phase 1 failure report: `repeated_tools` on `eval_004` (3× RAG) and `eval_013` (3× RAG).
+Second/third calls also overwrote `rag_chunks` used by RAGAS.
+
+### Changes
+
+- `server/modules/agent_tools.py` — cache first result; duplicate calls return a blocked message (`blocked_duplicate` in trace)
+- `server/modules/hrv_agent.py` — stronger once-only + no invented population norms
+- `server/eval/analysis/failure_report.py` — `repeated_tools` uses successful (non-blocked) fetches when trace present
+
+### Result (targeted 4 examples)
+
+| Metric | Notes |
+|--------|-------|
+| Successful RAG re-fetch | Stopped (extra attempts marked `blocked_duplicate`) |
+| `repeated_tools` (successful) | Cleared on these ids |
+| Hybrid faithfulness | Still capability (means ~0.43; below 0.70) |
+
+---
+
+## Earlier — prompt / tool docstring pass
+
 Scope: system prompt + tool docstrings only. No new tools, no `/ask/` schema change.
 
 **Baseline run:** `baseline_v1_20260902T134954Z`  

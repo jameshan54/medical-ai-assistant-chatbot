@@ -129,7 +129,21 @@ def classify_example(
     if overall is not None and overall < overall_threshold:
         types.append("final")
 
-    if len(tools) > 1 and len(tools) != len(set(tools)):
+    # Count successful fetches only when trace marks blocked duplicates.
+    # Agent may still *attempt* retries; hard tool guards should prevent re-fetch.
+    trace = detail.get("trace") or {}
+    call_records = trace.get("tool_calls") if isinstance(trace, dict) else None
+    if isinstance(call_records, list) and call_records:
+        successful = [
+            c.get("name")
+            for c in call_records
+            if isinstance(c, dict)
+            and c.get("name")
+            and not c.get("blocked_duplicate")
+        ]
+        if len(successful) > 1 and len(successful) != len(set(successful)):
+            types.append("repeated_tools")
+    elif len(tools) > 1 and len(tools) != len(set(tools)):
         types.append("repeated_tools")
 
     return types

@@ -65,6 +65,17 @@ Not supported (do **not** put these in `mvp_eval.jsonl`):
 
 Eval reference date used for ground truth: `2026-07-12`.
 
+### 90-day cutoff pin (required for reproducible SQL eval)
+
+Production SQL uses `datetime.utcnow() - 90 days`. Fixture rows end on `2026-07-12`, so a wall-clock run after ~2026-10-12 would return **zero readings**.
+
+`baseline_runner` sets `EVAL_SQL_REFERENCE_DATE=2026-07-12` (via `setdefault`) so the lookback cutoff matches ground truth. Production must leave this env var unset.
+
+```bash
+# optional explicit pin
+export EVAL_SQL_REFERENCE_DATE=2026-07-12
+```
+
 ## Ground truth (independent path)
 
 Never generate expected SQL numbers from production SQL helpers (circular eval).

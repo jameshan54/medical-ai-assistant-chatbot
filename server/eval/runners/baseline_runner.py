@@ -22,7 +22,13 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(_SERVER_ROOT / ".env")
 
 from modules.db import SessionLocal  # noqa: E402
+from modules.sql_handlers import DEFAULT_EVAL_SQL_REFERENCE_DATE  # noqa: E402
 from modules.tracing import init_langsmith, without_tracing  # noqa: E402
+from server.eval.fixtures.corpus_snapshot import (  # noqa: E402
+    snapshot_dataset,
+    snapshot_rag_corpus,
+    snapshot_sql_fixture,
+)
 from server.eval.fixtures.seed_db import seed_eval_participant  # noqa: E402
 from server.eval.metrics.final_answer import score_final_answer  # noqa: E402
 from server.eval.metrics.rag import score_rag  # noqa: E402
@@ -270,9 +276,25 @@ def run_baseline(
     run_dir = output_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
+    # Pin SQL lookback clock so seed_hrv.csv stays inside the 90-day window.
+    # Production leaves EVAL_SQL_REFERENCE_DATE unset (wall-clock utcnow).
+    os.environ.setdefault(
+        "EVAL_SQL_REFERENCE_DATE", DEFAULT_EVAL_SQL_REFERENCE_DATE
+    )
+    print(
+        "eval_sql_reference_date:",
+        os.environ.get("EVAL_SQL_REFERENCE_DATE"),
+    )
+
     ls_status = init_langsmith()
     eval_tag = f"eval_{run_id}"
     print(f"langsmith: {ls_status} tag={eval_tag}")
+
+    sql_fixture_meta = snapshot_sql_fixture()
+    rag_corpus_meta = snapshot_rag_corpus()
+    dataset_meta = snapshot_dataset(dataset_path)
+    print(f"sql_fixture: {sql_fixture_meta}")
+    print(f"rag_corpus: {rag_corpus_meta}")
 
     db = SessionLocal()
     details: list[dict[str, Any]] = []
@@ -280,6 +302,8 @@ def run_baseline(
         if seed_db:
             seed_info = seed_eval_participant(db)
             print(f"seed: {seed_info}")
+        else:
+            seed_info = {"seed_db": False}
 
         for i, example in enumerate(examples, start=1):
             print(f"[{i}/{len(examples)}] {example.id} ({example.category})")
@@ -317,6 +341,7 @@ def run_baseline(
         "run_name": run_name,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "dataset": str(dataset_path),
+        "dataset_meta": dataset_meta,
         "n_examples": len(details),
         "git_commit": _git_commit(),
         "models": {
@@ -325,7 +350,18 @@ def run_baseline(
                 "GROQ_JUDGE_MODEL",
                 os.getenv("GROQ_AGENT_MODEL", "openai/gpt-oss-120b"),
             ),
+            "embeddings": "models/gemini-embedding-001",
+            "agent_temperature": 0,
+            "judge_temperature": 0,
         },
+        "sql_fixture": {
+            **sql_fixture_meta,
+            "seed": seed_info,
+            "ground_truth": "server/eval/ground_truth/sql_expected.json",
+            "reference_date": os.environ.get("EVAL_SQL_REFERENCE_DATE"),
+            "lookback_days": 90,
+        },
+        "rag_corpus": rag_corpus_meta,
         "flags": {
             "seed_db": seed_db,
             "skip_ragas": skip_ragas,
