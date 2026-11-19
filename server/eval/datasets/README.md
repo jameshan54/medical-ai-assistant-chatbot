@@ -3,6 +3,7 @@
 Golden set for routing / RAG / SQL / safety evaluation.
 
 - Dataset: `mvp_eval.jsonl` (one `EvalExample` JSON object per line)
+- Task cards: `server/eval/tasks.yaml` (category, graders, tracked metrics; not loaded by the runner)
 - Schema: `server/eval/schemas/dataset.py`
 - Fixture: `server/eval/fixtures/seed_hrv.csv`
 - SQL expected: `server/eval/ground_truth/sql_expected.json`

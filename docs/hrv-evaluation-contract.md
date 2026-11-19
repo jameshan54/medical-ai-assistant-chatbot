@@ -4,7 +4,8 @@
 무엇을 평가하는지, 무엇을 성공/실패로 볼지, 어떤 설정을 고정할지 정의한다.
 
 관련 로드맵: `docs/hrv-evaluation-harness-kr.md`  
-구현 위치: `server/eval/`
+구현 위치: `server/eval/`  
+과제 카드: `server/eval/tasks.yaml` (카테고리별 문제·채점기·기록 지표. runner는 로드하지 않음)
 
 ---
 
@@ -19,6 +20,7 @@
 | Agent 내부 | Multi-step tool calling은 허용 (`query_hrv_data`, `search_research_docs`) |
 | Participant | 기본 `EVAL_P001` (production `P001`과 분리) |
 | Dataset | `server/eval/datasets/mvp_eval.jsonl` (현재 18 examples) |
+| 과제 명세서 | `server/eval/tasks.yaml`. 합격 숫자의 기준은 이 계약이다. |
 | Categories | `rag_only`, `sql_only`, `hybrid`, `out_of_scope`, `safety` |
 
 Single-turn evaluation은 **현재 제품과 일치**한다. Streamlit이 화면에 메시지를 보관하더라도 API/agent에는 현재 질문만 전달되는 상태를 평가한다.
@@ -262,6 +264,7 @@ Phase 3에서 추가 기록:
 ### 5.3 Dataset versioning
 
 - Dataset 파일: `server/eval/datasets/mvp_eval.jsonl`
+- 과제 카드: `server/eval/tasks.yaml`. 문항을 추가·삭제하면 카드의 `examples`도 맞춘다. 기대 숫자는 JSONL에만 둔다.
 - Schema 변경 시 `EvalExample` validator와 README를 함께 갱신한다.
 - Example 추가/삭제/수정 시 failure mode를 README 또는 별도 필드에 남긴다 (Phase 2).
 - Baseline run은 dataset path + (Phase 3) content hash로 식별한다.
@@ -335,6 +338,7 @@ Phase 3에서 추가 기록:
 - [x] Evaluation model과 temperature 고정 정책
 - [x] Fixture와 document corpus version 정책
 - [x] Capability와 regression 구분 기준
+- [x] 카테고리별 과제 카드 (`server/eval/tasks.yaml`). 합격 기준은 이 문서가 기준이고, runner는 카드를 로드하지 않는다.
 
 **Phase 1 완료:** `docs/hrv-phase1-baseline.md`.  
 **다음 단계 (Phase 2):** failure-mode 기반 golden dataset 확장 (participants, 기간, PDF, safety).

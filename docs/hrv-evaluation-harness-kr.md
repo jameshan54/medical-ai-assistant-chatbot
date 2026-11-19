@@ -68,6 +68,8 @@ transcript·report·metadata 저장
 
 따라서 현재 프로젝트는 metric 네 개만 존재하는 것이 아니라 dataset, fixture, runner, trace, grader, artifact, comparison을 가진 기본 harness를 이미 갖추고 있다.
 
+카테고리별 문제·채점기·기록 지표는 `server/eval/tasks.yaml`에 모아 두었다. 합격 숫자의 기준은 `docs/hrv-evaluation-contract.md`이고, runner는 그 YAML을 로드하지 않는다.
+
 ### 현재 평가 영역
 
 #### Routing
