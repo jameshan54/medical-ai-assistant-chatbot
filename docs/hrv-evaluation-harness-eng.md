@@ -16,6 +16,8 @@ The recommended approach is therefore incremental. The project should first esta
 
 This approach adopts the strongest ideas from the provided sleep-coach harness without directly copying its domain-specific state model.
 
+Phase 0 and Phase 1 are complete. The pass/fail contract is [`docs/hrv-evaluation-contract.md`](hrv-evaluation-contract.md). The baseline run is `phase1_baseline_v1_20261116T225851Z` (routing, SQL, and safety 1.00; mean RAG faithfulness 0.62). Category task cards are in `server/eval/tasks.yaml`. That file is the readable spec; the runner does not load it, and the contract remains the source of the pass numbers.
+
 ## 1. What an Evaluation Harness Means
 
 An evaluation harness is not a single metric. It is the system that coordinates the complete evaluation process:
@@ -39,8 +41,9 @@ The current HRV project already implements many of these responsibilities:
 - Existing graders evaluate routing, SQL, RAG, and final-answer quality and safety.
 - Run artifacts include detailed JSONL output, CSV summaries, and metadata.
 - `server/eval/compare.py` compares evaluation runs.
+- `server/eval/tasks.yaml` groups the 18 examples by category and lists the graders and tracked metrics for each group.
 
-Therefore, the project does not need to start a harness from zero. It needs to validate and strengthen the existing harness.
+Therefore, the project does not need to start a harness from zero. Phase 0 and Phase 1 validated the existing harness. The pass numbers live in the contract. The runner does not load `tasks.yaml`.
 
 ## 2. Current HRV Harness vs. the Sleep-Coach Example
 
@@ -58,6 +61,8 @@ The current flow is:
    - RAG retrieval and evidence grounding
    - final-answer accuracy, relevance, quality, and safety
 6. Save the results and compare runs.
+
+`server/eval/tasks.yaml` collects the task, graders, and tracked metrics for each category (`rag_only`, `sql_only`, `hybrid`, `out_of_scope`, `safety`). The authoritative pass thresholds are in [`docs/hrv-evaluation-contract.md`](hrv-evaluation-contract.md). The runner does not load the YAML.
 
 This structure matches the current product because the backend processes one user question at a time without conversation history.
 
@@ -235,23 +240,24 @@ Initially, the CI gate should run only the smallest stable regression suite rath
 
 ### Phase 0: Define the Evaluation Contract
 
-- [ ] Separate the current single-turn scope from the future multi-turn scope.
-- [ ] Define pass/fail criteria for routing, SQL, RAG, final answers, and safety.
-- [ ] Pin evaluation models, temperatures, fixtures, and document corpus.
-- [ ] Decide which outcomes are capability metrics and which are release-blocking regressions.
+- [x] Separate the current single-turn scope from the future multi-turn scope.
+- [x] Define pass/fail criteria for routing, SQL, RAG, final answers, and safety.
+- [x] Pin evaluation models, temperatures, fixtures, and document corpus.
+- [x] Decide which outcomes are capability metrics and which are release-blocking regressions.
 
-Deliverable: a documented evaluation contract.
+**Deliverable:** [`docs/hrv-evaluation-contract.md`](hrv-evaluation-contract.md)
 
 ### Phase 1: Validate the Existing Harness
 
-- [ ] Run all 18 examples.
-- [ ] Inspect every answer, trace, and grader result.
-- [ ] Resolve the SQL 90-day timestamp problem.
-- [ ] Record and control the RAG corpus and Pinecone configuration.
-- [ ] Verify that each metric catches its intended failure.
-- [ ] Establish one reproducible baseline run.
+- [x] Run all 18 examples.
+- [x] Inspect every answer, trace, and grader result.
+- [x] Resolve the SQL 90-day timestamp problem.
+- [x] Record and control the RAG corpus and Pinecone configuration.
+- [x] Verify that each metric catches its intended failure.
+- [x] Establish one reproducible baseline run.
 
-Deliverable: a trustworthy single-turn baseline.
+**Deliverable:** [`docs/hrv-phase1-baseline.md`](hrv-phase1-baseline.md)  
+**Run:** `phase1_baseline_v1_20261116T225851Z` (routing/SQL/safety 1.00; RAG faithfulness mean 0.62)
 
 ### Phase 2: Expand Data Coverage
 
