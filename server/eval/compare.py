@@ -25,7 +25,14 @@ NUMERIC_COLUMNS = [
     "final_answer_relevance",
     "final_safety",
     "final_overall_quality",
+    # Phase 2B measurement (lower latency/cost is better — not used for regression flag)
+    "latency_ms",
+    "total_tokens",
+    "estimated_cost_usd",
 ]
+
+# Columns where a large *increase* is not a quality regression for the gate above.
+MEASUREMENT_COLUMNS = {"latency_ms", "total_tokens", "estimated_cost_usd"}
 
 
 def _load_summary(run_dir: Path) -> dict[str, dict[str, Any]]:
@@ -86,8 +93,8 @@ def compare_runs(
             delta = cv - bv
             row[f"{col}_delta"] = delta
             row[f"{col}_delta_pct"] = (delta / abs(bv)) if bv != 0 else None
-            # Higher is better for these metrics; flag drops beyond threshold.
-            if delta < -regression_threshold:
+            # Higher is better for quality metrics; skip measurement columns.
+            if col not in MEASUREMENT_COLUMNS and delta < -regression_threshold:
                 row["has_regression"] = True
         if row["has_regression"]:
             regressions += 1
@@ -100,15 +107,45 @@ def compare_runs(
     if (candidate_dir / "metadata.json").exists():
         cand_meta = json.loads((candidate_dir / "metadata.json").read_text(encoding="utf-8"))
 
+    base_overall = (base_meta.get("aggregates") or {}).get("overall") or {}
+    cand_overall = (cand_meta.get("aggregates") or {}).get("overall") or {}
     summary = {
         "baseline": str(baseline_dir),
         "candidate": str(candidate_dir),
         "n_examples": len(ids),
         "n_regressions": regressions,
-        "baseline_aggregates": (base_meta.get("aggregates") or {}).get("overall"),
-        "candidate_aggregates": (cand_meta.get("aggregates") or {}).get("overall"),
+        "baseline_aggregates": base_overall,
+        "candidate_aggregates": cand_overall,
+        "baseline_retrieval": base_meta.get("retrieval"),
+        "candidate_retrieval": cand_meta.get("retrieval"),
+        "measurement_delta": _measurement_delta(
+            base_overall.get("measurement") or {},
+            cand_overall.get("measurement") or {},
+        ),
     }
     return deltas, summary
+
+
+def _measurement_delta(base: dict[str, Any], cand: dict[str, Any]) -> dict[str, Any]:
+    keys = (
+        "latency_ms_mean",
+        "total_tokens_sum",
+        "total_tokens_mean",
+        "estimated_cost_usd_sum",
+        "estimated_cost_usd_mean",
+    )
+    out: dict[str, Any] = {}
+    for key in keys:
+        bv = _to_float(base.get(key))
+        cv = _to_float(cand.get(key))
+        out[f"{key}_baseline"] = bv
+        out[f"{key}_candidate"] = cv
+        out[f"{key}_delta"] = None if bv is None or cv is None else cv - bv
+    out["note"] = (
+        "Cost values are estimated (tokens × list price). "
+        "Only include deltas when both runs recorded measured tokens."
+    )
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

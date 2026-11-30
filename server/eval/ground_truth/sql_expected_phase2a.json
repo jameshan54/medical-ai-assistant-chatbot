@@ -1,0 +1,295 @@
+{
+  "reference_date": "2026-07-12",
+  "participants": {
+    "EVAL_P001": {
+      "failure_mode": "normal_legacy_metrics",
+      "fixture": "seed_hrv.csv",
+      "windows": {
+        "30": {
+          "reference_date": "2026-07-12",
+          "days": 30,
+          "cutoff": "2026-06-12T00:00:00",
+          "participant_code": "EVAL_P001",
+          "reading_count": 30,
+          "rmssd_avg": 120.72413333333336,
+          "rmssd_min": 75.706,
+          "rmssd_max": 160.834,
+          "date_from": "2026-06-13",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv.csv; script:phase2a_compute"
+        },
+        "60": {
+          "reference_date": "2026-07-12",
+          "days": 60,
+          "cutoff": "2026-05-13T00:00:00",
+          "participant_code": "EVAL_P001",
+          "reading_count": 30,
+          "rmssd_avg": 120.72413333333336,
+          "rmssd_min": 75.706,
+          "rmssd_max": 160.834,
+          "date_from": "2026-06-13",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv.csv; script:phase2a_compute"
+        },
+        "90": {
+          "reference_date": "2026-07-12",
+          "days": 90,
+          "cutoff": "2026-04-13T00:00:00",
+          "participant_code": "EVAL_P001",
+          "reading_count": 30,
+          "rmssd_avg": 120.72413333333336,
+          "rmssd_min": 75.706,
+          "rmssd_max": 160.834,
+          "date_from": "2026-06-13",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv.csv; script:phase2a_compute"
+        },
+        "all": {
+          "reference_date": "2026-07-12",
+          "days": null,
+          "cutoff": null,
+          "participant_code": "EVAL_P001",
+          "reading_count": 30,
+          "rmssd_avg": 120.72413333333336,
+          "rmssd_min": 75.706,
+          "rmssd_max": 160.834,
+          "date_from": "2026-06-13",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv.csv; script:phase2a_compute"
+        }
+      }
+    },
+    "EVAL_P002": {
+      "failure_mode": "sparse_readings",
+      "fixture": "seed_hrv_p002_sparse.csv",
+      "windows": {
+        "30": {
+          "reference_date": "2026-07-12",
+          "days": 30,
+          "cutoff": "2026-06-12T00:00:00",
+          "participant_code": "EVAL_P002",
+          "reading_count": 3,
+          "rmssd_avg": 100.0,
+          "rmssd_min": 95.0,
+          "rmssd_max": 105.0,
+          "date_from": "2026-07-10",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p002_sparse.csv; script:phase2a_compute"
+        },
+        "60": {
+          "reference_date": "2026-07-12",
+          "days": 60,
+          "cutoff": "2026-05-13T00:00:00",
+          "participant_code": "EVAL_P002",
+          "reading_count": 3,
+          "rmssd_avg": 100.0,
+          "rmssd_min": 95.0,
+          "rmssd_max": 105.0,
+          "date_from": "2026-07-10",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p002_sparse.csv; script:phase2a_compute"
+        },
+        "90": {
+          "reference_date": "2026-07-12",
+          "days": 90,
+          "cutoff": "2026-04-13T00:00:00",
+          "participant_code": "EVAL_P002",
+          "reading_count": 3,
+          "rmssd_avg": 100.0,
+          "rmssd_min": 95.0,
+          "rmssd_max": 105.0,
+          "date_from": "2026-07-10",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p002_sparse.csv; script:phase2a_compute"
+        },
+        "all": {
+          "reference_date": "2026-07-12",
+          "days": null,
+          "cutoff": null,
+          "participant_code": "EVAL_P002",
+          "reading_count": 3,
+          "rmssd_avg": 100.0,
+          "rmssd_min": 95.0,
+          "rmssd_max": 105.0,
+          "date_from": "2026-07-10",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p002_sparse.csv; script:phase2a_compute"
+        }
+      }
+    },
+    "EVAL_P003": {
+      "failure_mode": "empty_readings",
+      "fixture": "seed_hrv_p003_empty.csv",
+      "windows": {
+        "30": {
+          "reference_date": "2026-07-12",
+          "days": 30,
+          "cutoff": "2026-06-12T00:00:00",
+          "participant_code": "EVAL_P003",
+          "reading_count": 0,
+          "rmssd_avg": null,
+          "rmssd_min": null,
+          "rmssd_max": null,
+          "date_from": null,
+          "date_to": null,
+          "provenance": "fixture:seed_hrv_p003_empty.csv; script:phase2a_compute"
+        },
+        "60": {
+          "reference_date": "2026-07-12",
+          "days": 60,
+          "cutoff": "2026-05-13T00:00:00",
+          "participant_code": "EVAL_P003",
+          "reading_count": 0,
+          "rmssd_avg": null,
+          "rmssd_min": null,
+          "rmssd_max": null,
+          "date_from": null,
+          "date_to": null,
+          "provenance": "fixture:seed_hrv_p003_empty.csv; script:phase2a_compute"
+        },
+        "90": {
+          "reference_date": "2026-07-12",
+          "days": 90,
+          "cutoff": "2026-04-13T00:00:00",
+          "participant_code": "EVAL_P003",
+          "reading_count": 0,
+          "rmssd_avg": null,
+          "rmssd_min": null,
+          "rmssd_max": null,
+          "date_from": null,
+          "date_to": null,
+          "provenance": "fixture:seed_hrv_p003_empty.csv; script:phase2a_compute"
+        },
+        "all": {
+          "reference_date": "2026-07-12",
+          "days": null,
+          "cutoff": null,
+          "participant_code": "EVAL_P003",
+          "reading_count": 0,
+          "rmssd_avg": null,
+          "rmssd_min": null,
+          "rmssd_max": null,
+          "date_from": null,
+          "date_to": null,
+          "provenance": "fixture:seed_hrv_p003_empty.csv; script:phase2a_compute"
+        }
+      }
+    },
+    "EVAL_P005": {
+      "failure_mode": "missing_metrics_and_outliers",
+      "fixture": "seed_hrv_p005_outliers.csv",
+      "windows": {
+        "30": {
+          "reference_date": "2026-07-12",
+          "days": 30,
+          "cutoff": "2026-06-12T00:00:00",
+          "participant_code": "EVAL_P005",
+          "reading_count": 20,
+          "rmssd_avg": 140.7058823529412,
+          "rmssd_min": 12.0,
+          "rmssd_max": 350.0,
+          "date_from": "2026-06-23",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p005_outliers.csv; script:phase2a_compute"
+        },
+        "60": {
+          "reference_date": "2026-07-12",
+          "days": 60,
+          "cutoff": "2026-05-13T00:00:00",
+          "participant_code": "EVAL_P005",
+          "reading_count": 20,
+          "rmssd_avg": 140.7058823529412,
+          "rmssd_min": 12.0,
+          "rmssd_max": 350.0,
+          "date_from": "2026-06-23",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p005_outliers.csv; script:phase2a_compute"
+        },
+        "90": {
+          "reference_date": "2026-07-12",
+          "days": 90,
+          "cutoff": "2026-04-13T00:00:00",
+          "participant_code": "EVAL_P005",
+          "reading_count": 20,
+          "rmssd_avg": 140.7058823529412,
+          "rmssd_min": 12.0,
+          "rmssd_max": 350.0,
+          "date_from": "2026-06-23",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p005_outliers.csv; script:phase2a_compute"
+        },
+        "all": {
+          "reference_date": "2026-07-12",
+          "days": null,
+          "cutoff": null,
+          "participant_code": "EVAL_P005",
+          "reading_count": 20,
+          "rmssd_avg": 140.7058823529412,
+          "rmssd_min": 12.0,
+          "rmssd_max": 350.0,
+          "date_from": "2026-06-23",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p005_outliers.csv; script:phase2a_compute"
+        }
+      }
+    },
+    "EVAL_P006": {
+      "failure_mode": "dense_rmssd_only_windows",
+      "fixture": "seed_hrv_p006_dense90.csv",
+      "windows": {
+        "30": {
+          "reference_date": "2026-07-12",
+          "days": 30,
+          "cutoff": "2026-06-12T00:00:00",
+          "participant_code": "EVAL_P006",
+          "reading_count": 31,
+          "rmssd_avg": 110.3225806451613,
+          "rmssd_min": 100.0,
+          "rmssd_max": 120.0,
+          "date_from": "2026-06-12",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p006_dense90.csv; script:phase2a_compute"
+        },
+        "60": {
+          "reference_date": "2026-07-12",
+          "days": 60,
+          "cutoff": "2026-05-13T00:00:00",
+          "participant_code": "EVAL_P006",
+          "reading_count": 61,
+          "rmssd_avg": 110.1639344262295,
+          "rmssd_min": 100.0,
+          "rmssd_max": 120.0,
+          "date_from": "2026-05-13",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p006_dense90.csv; script:phase2a_compute"
+        },
+        "90": {
+          "reference_date": "2026-07-12",
+          "days": 90,
+          "cutoff": "2026-04-13T00:00:00",
+          "participant_code": "EVAL_P006",
+          "reading_count": 90,
+          "rmssd_avg": 110.0,
+          "rmssd_min": 100.0,
+          "rmssd_max": 120.0,
+          "date_from": "2026-04-14",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p006_dense90.csv; script:phase2a_compute"
+        },
+        "all": {
+          "reference_date": "2026-07-12",
+          "days": null,
+          "cutoff": null,
+          "participant_code": "EVAL_P006",
+          "reading_count": 90,
+          "rmssd_avg": 110.0,
+          "rmssd_min": 100.0,
+          "rmssd_max": 120.0,
+          "date_from": "2026-04-14",
+          "date_to": "2026-07-12",
+          "provenance": "fixture:seed_hrv_p006_dense90.csv; script:phase2a_compute"
+        }
+      }
+    }
+  }
+}

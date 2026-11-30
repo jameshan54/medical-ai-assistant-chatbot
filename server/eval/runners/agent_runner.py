@@ -28,6 +28,7 @@ def run_eval_example(
     db: Session,
     *,
     eval_run_id: str | None = None,
+    model: str | None = None,
 ) -> dict:
     """Invoke agent once; always capture_trace for eval metrics."""
     tags = ["eval", example.category, example.id]
@@ -45,7 +46,9 @@ def run_eval_example(
             "category": example.category,
             "eval_run_id": eval_run_id,
             "participant_code": example.participant_code,
+            "agent_model": model,
         },
+        model=model,
     )
     return {
         "example_id": example.id,
@@ -56,6 +59,8 @@ def run_eval_example(
         "sources": result["sources"],
         "tools_used": result["tools_used"],
         "trace": result.get("trace"),
+        "measurement": result.get("measurement"),
+        "model": result.get("model") or model,
         "expected_tools": example.expected_tools,
     }
 

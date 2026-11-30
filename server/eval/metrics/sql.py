@@ -27,13 +27,27 @@ def score_sql(
 
     details: dict[str, bool | None] = {}
 
+    if example.expected_sql_error:
+        details["error_match"] = (
+            sql_actual.get("error") == example.expected_sql_error
+        )
+        passed = details["error_match"] is True
+        return SqlScore(
+            skipped=False,
+            passed=passed,
+            details=details,
+            reason="expected_sql_error",
+        )
+
     expected_code = example.expected_participant_code or example.participant_code
     details["participant_match"] = (
         sql_actual.get("participant_code") == expected_code
     )
 
-    expected_days = example.expected_date_range_days or 90
-    details["date_range_match"] = sql_actual.get("days") == expected_days
+    # None means "all available data" (tool lookback_days=0 → days=None).
+    details["date_range_match"] = (
+        sql_actual.get("days") == example.expected_date_range_days
+    )
 
     metric = example.expected_metric
     if metric is None:
@@ -57,7 +71,16 @@ def score_sql(
                 False if example.expected_numeric_result is not None else None
             )
 
+    allow_zero_readings = (
+        metric == "reading_count"
+        and example.expected_numeric_result is not None
+        and float(example.expected_numeric_result) == 0.0
+    )
     details["reading_count_gt_zero"] = (sql_actual.get("reading_count") or 0) > 0
+    if allow_zero_readings:
+        details["reading_count_gt_zero"] = (
+            int(sql_actual.get("reading_count") or 0) == 0
+        )
 
     required = [
         details["participant_match"],

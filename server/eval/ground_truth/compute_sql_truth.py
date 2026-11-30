@@ -24,10 +24,14 @@ def _parse_reference_date(value: str) -> datetime:
 def compute_sql_truth(
     fixture_path: Path,
     reference_date: datetime,
-    days: int,
+    days: int | None,
     participant_code: str = "EVAL_P001",
 ) -> dict:
-    cutoff = reference_date - timedelta(days=days)
+    """Independent ground truth.
+
+    ``days=None`` means all rows in the fixture (tool lookback_days=0).
+    """
+    cutoff = None if days is None else reference_date - timedelta(days=days)
 
     rmssd_values: list[float] = []
     timestamps: list[datetime] = []
@@ -36,19 +40,17 @@ def compute_sql_truth(
         reader = csv.DictReader(f)
         for row in reader:
             ts = datetime.fromisoformat(row["timestamp"])
-            if ts < cutoff:
+            if cutoff is not None and ts < cutoff:
                 continue
-            # Match production lower-bound filter only; fixture should not
-            # extend past the eval reference window.
             timestamps.append(ts)
-            raw = row.get("rmssd", "").strip()
+            raw = (row.get("rmssd") or "").strip()
             if raw:
                 rmssd_values.append(float(raw))
 
     result: dict = {
         "reference_date": reference_date.date().isoformat(),
         "days": days,
-        "cutoff": cutoff.isoformat(sep="T"),
+        "cutoff": None if cutoff is None else cutoff.isoformat(sep="T"),
         "participant_code": participant_code,
         "reading_count": len(timestamps),
         "rmssd_avg": _avg(rmssd_values),
@@ -65,7 +67,7 @@ def compute_sql_truth(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Compute independent SQL ground truth from seed_hrv.csv"
+        description="Compute independent SQL ground truth from seed CSV"
     )
     parser.add_argument(
         "--fixture",
@@ -83,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
         "--days",
         type=int,
         default=90,
-        help="Lookback window in days (production tool default=90)",
+        help="Lookback days; use 0 for all available fixture rows",
     )
     parser.add_argument(
         "--participant-code",
@@ -109,14 +111,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: invalid --reference-date: {exc}", file=sys.stderr)
         return 1
 
-    if args.days < 1:
-        print("ERROR: --days must be >= 1", file=sys.stderr)
+    if args.days < 0:
+        print("ERROR: --days must be >= 0 (0 = all data)", file=sys.stderr)
         return 1
 
+    lookback: int | None = None if args.days == 0 else args.days
     truth = compute_sql_truth(
         fixture_path=args.fixture,
         reference_date=reference,
-        days=args.days,
+        days=lookback,
         participant_code=args.participant_code,
     )
 

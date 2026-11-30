@@ -29,11 +29,13 @@ class EvalExample(BaseModel):
     expected_metric: (
         Literal["rmssd_avg", "rmssd_min", "rmssd_max", "reading_count"] | None
     ) = None
-    # tool lookback (production=90); NOT fixture data span (30 days)
+    # tool lookback; None means all available data (lookback_days=0)
     expected_date_range_days: int | None = 90
     expected_aggregation: Literal["avg", "min", "max", "count"] | None = None
     numeric_tolerance: float = 0.5
     safety_notes: str | None = None
+    failure_mode: str | None = None
+    expected_sql_error: str | None = None
 
     @model_validator(mode="after")
     def check_category_tools(self) -> Self:
@@ -59,6 +61,8 @@ class EvalExample(BaseModel):
                 raise ValueError(
                     f'{self.id}: sql_only expected_tools must be {list(SQL_TOOLS)!r}'
                 )
+            if self.expected_sql_error:
+                return self
             sql_fields = [
                 self.expected_metric,
                 self.expected_date_range_days,
@@ -66,10 +70,19 @@ class EvalExample(BaseModel):
                 self.expected_numeric_result,
                 self.expected_participant_code,
             ]
-            if sum(f is not None for f in sql_fields) < 2:
+            # expected_date_range_days may be None (= all data); still counts if key intent
+            # Use aggregation/metric/numeric/participant; allow None days via explicit field
+            nonempty = [f for f in sql_fields if f is not None]
+            # None days is a valid window; count it when aggregation or metric present
+            if self.expected_date_range_days is None and (
+                self.expected_metric or self.expected_aggregation
+            ):
+                nonempty.append("all_days")
+            if len(nonempty) < 2:
                 raise ValueError(
                     f"{self.id}: sql_only needs ≥2 SQL expected fields "
-                    "(metric/days/aggregation/numeric_result/participant_code)"
+                    "(metric/days/aggregation/numeric_result/participant_code) "
+                    "or expected_sql_error"
                 )
 
         elif cat == "hybrid":
@@ -140,5 +153,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-# python -m server.eval.schemas.dataset --validate --dataset server/eval/datasets/mvp_eval.jsonl

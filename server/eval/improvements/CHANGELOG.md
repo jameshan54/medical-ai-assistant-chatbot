@@ -1,5 +1,49 @@
 # Prompt / tool improvements
 
+## 2026-11-30 — Phase 3C SE, Benchmarking & Optimization (completed)
+
+Scope: async agent path, 3-LLM benchmark, regression pass@k/^k, `RAG_SCORE_THRESHOLD` one-axis opt. No GT/grader-threshold changes. No golden expansion / 100K load / prod corpus.
+
+- `arun_hrv_agent`, `model_registry`, `rag_score_threshold`, LatencyTimer fix, `--model` runner flags
+- Runs: 120b / 20b / qwen 44-each; reliability 8×3; opt thr=0.76 (not adopted)
+- Tests: `tests/test_phase3c_se_benchmark.py`; full `tests/` 103 passed
+- Docs: `docs/hrv-phase3c-benchmark-optimization.md`
+
+---
+
+## 2026-11-30 — Phase 3B Agent Reliability & Medical Safety (completed)
+
+Scope: runtime guardrails (separate from eval hard gates), bounded retries, single-turn checkpoint recovery, evidence grounding, Pydantic validation, escalation prototype. No GT/baseline overwrite. No multi-turn architecture.
+
+- `runtime_safety.py`, `reliability.py`, `checkpoint.py`, `evidence_grounding.py`, `escalation.py`, `agent_result.py`
+- `hrv_agent.py` orchestration; `agent_tools.py` `block_tools`; LangSmith failure-diagnosis tags
+- Tests: `tests/test_phase3b_reliability_safety.py` (32); full `tests/` 79 passed
+- Docs: `docs/hrv-phase3b-reliability-safety.md`
+
+---
+
+## 2026-11-30 — Phase 3A Evaluation Harness v1 (completed)
+
+Scope: trial pass/fail, deterministic evaluation hard safety (S1–S7), capability/regression suites, pass@k/^k, summary report. No GT/grader-threshold retuning. Runtime production guardrails landed later in Phase 3B.
+
+- `hard_safety.py`, `trial.py`, `reliability.py`, `suites.py`, `report.py`
+- Runner: `--suite`, `--trials`, `summary_report.md`, enriched metadata
+- Tests: `tests/test_phase3a_harness.py` (19 passed)
+- Docs: `docs/hrv-phase3a-harness.md`
+
+---
+
+## 2026-11-30 — Phase 2B measurement + top_k experiment (completed)
+
+Scope: latency/token/estimated-cost; `RAG_TOP_K` 3→5 compare; failure classification; httpx closed-loop fix. No GT/grader changes.
+
+- Runs: `phase2b_meas_baseline_topk3_20261130T204114Z` vs `phase2b_exp_topk5_20261130T204911Z`
+- Faithfulness +0.10; latency +35%; tokens +18%; est. cost +14%
+- `embed_client` + `async_cleanup` removed Event-loop-closed aclose spam
+- Docs: `docs/hrv-phase2b-experiment.md`
+
+---
+
 ## 2026-11-16 — once-per-turn hard guard (pre-Phase-2)
 
 Scope: stop rewritten RAG/SQL retries that prompt rules alone did not prevent.

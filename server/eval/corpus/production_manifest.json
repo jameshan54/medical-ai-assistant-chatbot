@@ -1,0 +1,689 @@
+{
+  "corpus_id": "hrv_prod_v1",
+  "pinecone_namespace": "production",
+  "purpose": "Larger production research corpus for participant Q&A. Separate from eval.",
+  "target_paper_count": {
+    "min": 30,
+    "max": 50
+  },
+  "checked_at": "2026-11-30",
+  "topics": [
+    "HRV fundamentals",
+    "RMSSD interpretation",
+    "wearable reliability",
+    "stress",
+    "sleep",
+    "exercise",
+    "recovery",
+    "lifestyle factors",
+    "HRV interpretation limitations"
+  ],
+  "documents": [
+    {
+      "filename": "Shaffer_2017_PMC5624990.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "An Overview of Heart Rate Variability Metrics and Norms",
+      "authors": "Shaffer F, Ginsberg JP",
+      "year": 2017,
+      "pmcid": "PMC5624990",
+      "doi": "10.3389/fpubh.2017.00258",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/",
+      "topics": [
+        "HRV fundamentals",
+        "RMSSD interpretation",
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": true,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Laborde_2017_PMC5316555.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research - Recommendations for Experiment Planning, Data Analysis, and Data Reporting",
+      "authors": "Laborde S, Mosley E, Thayer JF",
+      "year": 2017,
+      "pmcid": "PMC5316555",
+      "doi": "10.3389/fpsyg.2017.00213",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5316555/",
+      "topics": [
+        "RMSSD interpretation",
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": true,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Tobaldini_2013_PMC3797399.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart rate variability in normal and pathological sleep",
+      "authors": "Tobaldini E, Nobili L, Strada S, Casali KR, Braghiroli A, Montano N",
+      "year": 2013,
+      "pmcid": "PMC3797399",
+      "doi": "10.3389/fphys.2013.00294",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3797399/",
+      "topics": [
+        "sleep"
+      ],
+      "also_in_default_namespace": true,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Kim_2018_PMC5900369.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Stress and Heart Rate Variability: A Meta-Analysis and Review of the Literature",
+      "authors": "Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH",
+      "year": 2018,
+      "pmcid": "PMC5900369",
+      "doi": "10.30773/pi.2017.08.17",
+      "license": "cc by-nc",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5900369/",
+      "topics": [
+        "stress"
+      ],
+      "also_in_default_namespace": true,
+      "reuse": "noncommercial_only"
+    },
+    {
+      "filename": "Miller_2022_PMC9412437.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "A Validation of Six Wearable Devices for Estimating Sleep, Heart Rate and Heart Rate Variability in Healthy Adults",
+      "authors": "Miller DJ, Sargent C, Roach GD",
+      "year": 2022,
+      "pmcid": "PMC9412437",
+      "doi": "10.3390/s22166317",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9412437/",
+      "topics": [
+        "wearable reliability",
+        "sleep"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Michael_2017_PMC5447093.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Cardiac Autonomic Responses during Exercise and Post-exercise Recovery Using Heart Rate Variability and Systolic Time Intervals-A Review",
+      "authors": "Michael S, Graham KS, Davis GM",
+      "year": 2017,
+      "pmcid": "PMC5447093",
+      "doi": "10.3389/fphys.2017.00301",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5447093/",
+      "topics": [
+        "exercise",
+        "recovery"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Hayano_2019_PMC6416928.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Pitfalls of assessment of autonomic function by heart rate variability",
+      "authors": "Hayano J, Yuda E",
+      "year": 2019,
+      "pmcid": "PMC6416928",
+      "doi": "10.1186/s40101-019-0193-2",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6416928/",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Quintana_2014_PMC4106423.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Considerations in the assessment of heart rate variability in biobehavioral research",
+      "authors": "Quintana DS, Heathers JA",
+      "year": 2014,
+      "pmcid": "PMC4106423",
+      "doi": "10.3389/fpsyg.2014.00805",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4106423/",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Benichou_2018_PMC5880391.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart rate variability in type 2 diabetes mellitus: A systematic review and meta-analysis",
+      "authors": "Benichou T, Pereira B, Mermillod M, Tauveron I, Pfabigan D, Maqdasy S, Dutheil F",
+      "year": 2018,
+      "pmcid": "PMC5880391",
+      "doi": "10.1371/journal.pone.0195166",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5880391/",
+      "topics": [
+        "HRV fundamentals"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Shaffer_2014_PMC4179748.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "A healthy heart is not a metronome: an integrative review of the heart's anatomy and heart rate variability",
+      "authors": "Shaffer F, McCraty R, Zerr CL",
+      "year": 2014,
+      "pmcid": "PMC4179748",
+      "doi": "10.3389/fpsyg.2014.01040",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4179748/",
+      "topics": [
+        "HRV fundamentals"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Buchheit_2014_PMC3936188.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Monitoring training status with HR measures: do all roads lead to Rome?",
+      "authors": "Buchheit M",
+      "year": 2014,
+      "pmcid": "PMC3936188",
+      "doi": "10.3389/fphys.2014.00073",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3936188/",
+      "topics": [
+        "exercise",
+        "recovery"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Pham_2021_PMC8230044.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart Rate Variability in Psychology: A Review of HRV Indices and an Analysis Tutorial",
+      "authors": "Pham T, Lau ZJ, Chen SHA, Makowski D",
+      "year": 2021,
+      "pmcid": "PMC8230044",
+      "doi": "10.3390/s21123998",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230044/",
+      "topics": [
+        "HRV fundamentals",
+        "RMSSD interpretation"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Quintana_2016_PMC5070064.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Guidelines for Reporting Articles on Psychiatry and Heart rate variability (GRAPH)",
+      "authors": "Quintana DS, Alvares GA, Heathers JA",
+      "year": 2016,
+      "pmcid": "PMC5070064",
+      "doi": "10.1038/tp.2016.73",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5070064/",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Lehrer_2014_PMC4104929.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart rate variability biofeedback: how and why does it work?",
+      "authors": "Lehrer PM, Gevirtz R",
+      "year": 2014,
+      "pmcid": "PMC4104929",
+      "doi": "10.3389/fpsyg.2014.00756",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/",
+      "topics": [
+        "stress"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Chalmers_2014_PMC4092363.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Anxiety Disorders are Associated with Reduced Heart Rate Variability: A Meta-Analysis",
+      "authors": "Chalmers JA, Quintana DS, Abbott MJ, Kemp AH",
+      "year": 2014,
+      "pmcid": "PMC4092363",
+      "doi": "10.3389/fpsyt.2014.00080",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4092363/",
+      "topics": [
+        "stress"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Forte_2019_PMC6637318.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart Rate Variability and Cognitive Function: A Systematic Review",
+      "authors": "Forte G, Favieri F, Casagrande M",
+      "year": 2019,
+      "pmcid": "PMC6637318",
+      "doi": "10.3389/fnins.2019.00710",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6637318/",
+      "topics": [
+        "HRV fundamentals"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Schaffarczyk_2022_PMC9459793.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Validity of the Polar H10 Sensor for Heart Rate Variability Analysis during Resting State and Incremental Exercise in Recreational Men and Women",
+      "authors": "Schaffarczyk M, Rogers B, Reer R, Gronwald T",
+      "year": 2022,
+      "pmcid": "PMC9459793",
+      "doi": "10.3390/s22176536",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9459793/",
+      "topics": [
+        "wearable reliability",
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Hernando_2018_PMC6111985.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Validation of the Apple Watch for Heart Rate Variability Measurements during Relax and Mental Stress in Healthy Subjects",
+      "authors": "Hernando D, Roca S, Sancho J, Alesanco Á, Bailón R",
+      "year": 2018,
+      "pmcid": "PMC6111985",
+      "doi": "10.3390/s18082619",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6111985/",
+      "topics": [
+        "wearable reliability",
+        "stress"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Shaffer_2020_PMC7710683.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "A Critical Review of Ultra-Short-Term Heart Rate Variability Norms Research",
+      "authors": "Shaffer F, Meehan ZM, Zerr CL",
+      "year": 2020,
+      "pmcid": "PMC7710683",
+      "doi": "10.3389/fnins.2020.594880",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7710683/",
+      "topics": [
+        "RMSSD interpretation",
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Bent_2020_PMC7010823.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Investigating sources of inaccuracy in wearable optical heart rate sensors",
+      "authors": "Bent B, Goldstein BA, Kibbe WA, Dunn JP",
+      "year": 2020,
+      "pmcid": "PMC7010823",
+      "doi": "10.1038/s41746-020-0226-6",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7010823/",
+      "topics": [
+        "wearable reliability"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Grassler_2021_PMC8597177.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Effects of different exercise interventions on heart rate variability and cardiovascular health factors in older adults: a systematic review",
+      "authors": "Grässler B, Thielmann B, Böckelmann I, Hökelmann A",
+      "year": 2021,
+      "pmcid": "PMC8597177",
+      "doi": "10.1186/s11556-021-00278-6",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8597177/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Alansare_2018_PMC6069078.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "The Effects of High-Intensity Interval Training vs. Moderate-Intensity Continuous Training on Heart Rate Variability in Physically Inactive Adults",
+      "authors": "Alansare A, Alford K, Lee S, Church T, Jung HC",
+      "year": 2018,
+      "pmcid": "PMC6069078",
+      "doi": "10.3390/ijerph15071508",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6069078/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Gronwald_2020_PMC7358842.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Correlation properties of heart rate variability during endurance exercise: A systematic review",
+      "authors": "Gronwald T, Hoos O",
+      "year": 2020,
+      "pmcid": "PMC7358842",
+      "doi": "10.1111/anec.12697",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7358842/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Herzig_2017_PMC5767731.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Reproducibility of Heart Rate Variability Is Parameter and Sleep Stage Dependent",
+      "authors": "Herzig D, Eser P, Omlin X, Riener R, Wilhelm M, Achermann P",
+      "year": 2017,
+      "pmcid": "PMC5767731",
+      "doi": "10.3389/fphys.2017.01100",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5767731/",
+      "topics": [
+        "sleep",
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Schlagintweit_2023_PMC10110519.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Effects of sleep fragmentation and partial sleep restriction on heart rate variability during night",
+      "authors": "Schlagintweit J, Laharnar N, Glos M, Zemann M, Demin AV, Lederer K, Penzel T, Fietze I",
+      "year": 2023,
+      "pmcid": "PMC10110519",
+      "doi": "10.1038/s41598-023-33013-5",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10110519/",
+      "topics": [
+        "sleep"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Bourdillon_2021_PMC8060636.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Sleep Deprivation Deteriorates Heart Rate Variability and Photoplethysmography",
+      "authors": "Bourdillon N, Jeanneret F, Nilchian M, Albertoni P, Ha P, Millet GP",
+      "year": 2021,
+      "pmcid": "PMC8060636",
+      "doi": "10.3389/fnins.2021.642548",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8060636/",
+      "topics": [
+        "sleep",
+        "wearable reliability"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Picard_2021_PMC8128270.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Effect of exercise training on heart rate variability in type 2 diabetes mellitus patients: A systematic review and meta-analysis",
+      "authors": "Picard M, Tauveron I, Magdasy S, Benichou T, Bagheri R, Ugbolue UC, Navel V, Dutheil F",
+      "year": 2021,
+      "pmcid": "PMC8128270",
+      "doi": "10.1371/journal.pone.0251863",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8128270/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Grassler_2021b_PMC8107721.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Effects of Different Training Interventions on Heart Rate Variability and Cardiovascular Health and Risk Factors in Young and Middle-Aged Adults: A Systematic Review",
+      "authors": "Grässler B, Thielmann B, Böckelmann I, Hökelmann A",
+      "year": 2021,
+      "pmcid": "PMC8107721",
+      "doi": "10.3389/fphys.2021.657274",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107721/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Teisala_2014_PMC3997193.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Associations of physical activity, fitness, and body composition with heart rate variability-based indicators of stress and recovery on workdays",
+      "authors": "Teisala T, Mutikainen S, Tolvanen A, Rottensteiner M, Leskinen T, Kaprio J, Kolehmainen M, Rusko H, Kujala UM",
+      "year": 2014,
+      "pmcid": "PMC3997193",
+      "doi": "10.1186/1745-6673-9-16",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3997193/",
+      "topics": [
+        "stress",
+        "recovery",
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Usui_2017_PMC5555691.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "The very low-frequency band of heart rate variability represents the slow recovery component after a mental stress task",
+      "authors": "Usui H, Nishida Y",
+      "year": 2017,
+      "pmcid": "PMC5555691",
+      "doi": "10.1371/journal.pone.0182611",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5555691/",
+      "topics": [
+        "stress",
+        "recovery"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Hickey_2021_PMC8156923.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Smart Devices and Wearable Technologies to Detect and Monitor Mental Health Conditions and Stress: A Systematic Review",
+      "authors": "Hickey BA, Chalmers T, Newton P, Lin CT, Sibbritt D, McLachlan CS, Clifton-Bligh R, Morley J, Lal S",
+      "year": 2021,
+      "pmcid": "PMC8156923",
+      "doi": "10.3390/s21103461",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8156923/",
+      "topics": [
+        "wearable reliability",
+        "stress"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Quigley_2024_PMC11539922.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Publication guidelines for human heart rate and heart rate variability studies in psychophysiology-Part 1",
+      "authors": "Quigley KS, Gianaros PJ, Norman GJ, Jennings JR, Berntson GG, de Geus EJC",
+      "year": 2024,
+      "pmcid": "PMC11539922",
+      "doi": "10.1111/psyp.14604",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539922/",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Radha_2019_PMC6775145.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Sleep stage classification from heart-rate variability using long short-term memory neural networks",
+      "authors": "Radha M, Fonseca P, Moreau A, Ross M, Cerny A, Anderer P, Long X, Aarts RM",
+      "year": 2019,
+      "pmcid": "PMC6775145",
+      "doi": "10.1038/s41598-019-49703-y",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775145/",
+      "topics": [
+        "sleep"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Qin_2021_PMC8339263.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "The Different Facets of Heart Rate Variability in Obstructive Sleep Apnea",
+      "authors": "Qin H, Steenbergen N, Glos M, Wessel N, Kraemer JF, Vaquerizo-Villar F, Penzel T",
+      "year": 2021,
+      "pmcid": "PMC8339263",
+      "doi": "10.3389/fpsyt.2021.642333",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8339263/",
+      "topics": [
+        "sleep"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Rogers_2020_PMC7845545.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "A New Detection Method Defining the Aerobic Threshold for Endurance Exercise and Training Prescription Based on Fractal Correlation Properties of Heart Rate Variability",
+      "authors": "Rogers B, Giles D, Draper N, Hoos O, Gronwald T",
+      "year": 2020,
+      "pmcid": "PMC7845545",
+      "doi": "10.3389/fphys.2020.596567",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845545/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Gronwald_2020b_PMC7531235.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Fractal Correlation Properties of Heart Rate Variability: A New Biomarker for Intensity Distribution in Endurance Exercise and Training Prescription?",
+      "authors": "Gronwald T, Rogers B, Hoos O",
+      "year": 2020,
+      "pmcid": "PMC7531235",
+      "doi": "10.3389/fphys.2020.550572",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7531235/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Weippert_2013_PMC3862773.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Heart rate variability and blood pressure during dynamic and static exercise at similar heart rate levels",
+      "authors": "Weippert M, Behrens K, Rieger A, Stoll R, Kreuzfeld S",
+      "year": 2013,
+      "pmcid": "PMC3862773",
+      "doi": "10.1371/journal.pone.0083690",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3862773/",
+      "topics": [
+        "exercise"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Matuz_2021_PMC7928498.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Enhanced cardiac vagal tone in mental fatigue: Analysis of heart rate variability in Time-on-Task, recovery, and reactivity",
+      "authors": "Matuz A, van der Linden D, Kisander Z, Hernádi I, Kázmér K, Csathó Á",
+      "year": 2021,
+      "pmcid": "PMC7928498",
+      "doi": "10.1371/journal.pone.0238670",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7928498/",
+      "topics": [
+        "recovery",
+        "stress"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Hallman_2015_PMC4661681.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Prolonged Sitting is Associated with Attenuated Heart Rate Variability during Sleep in Blue-Collar Workers",
+      "authors": "Hallman DM, Sato T, Kristiansen J, Gupta N, Skotte J, Holtermann A",
+      "year": 2015,
+      "pmcid": "PMC4661681",
+      "doi": "10.3390/ijerph121114811",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4661681/",
+      "topics": [
+        "sleep",
+        "lifestyle factors"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    },
+    {
+      "filename": "Gong_2016_PMC4890801.pdf",
+      "status": "proposed_not_downloaded",
+      "title": "Correlation Analysis between Polysomnography Diagnostic Indices and Heart Rate Variability Parameters among Patients with Obstructive Sleep Apnea Hypopnea Syndrome",
+      "authors": "Gong X, Huang L, Liu X, Li C, Mao X, Liu W, Huang X, Chu H, Wang Y, Wu W, Lu J",
+      "year": 2016,
+      "pmcid": "PMC4890801",
+      "doi": "10.1371/journal.pone.0156628",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4890801/",
+      "topics": [
+        "sleep"
+      ],
+      "also_in_default_namespace": false,
+      "reuse": "eligible_to_upload"
+    }
+  ],
+  "notes": [
+    "None of these files are in the production namespace. Four are already embedded under other filenames in __default__.",
+    "License strings are the Europe PMC license field checked on 2026-11-30. cc by-nc is Kim 2018 only.",
+    "Do not upload the 1996 Task Force statement, Georgiou 2018 (CC BY-NC-ND), or Castaldo 2015 (no CC license found).",
+    "Do not place clinical practice guidelines in this research namespace.",
+    "After each upload, set status to uploaded and record the date. Bump corpus_id if the set changes materially."
+  ],
+  "upload": "POST /upload_pdfs/?namespace=production. Embedding uses Gemini and upserts Pinecone; confirm before a bulk upload."
+}

@@ -5,8 +5,18 @@ Golden set for routing / RAG / SQL / safety evaluation.
 - Dataset: `mvp_eval.jsonl` (one `EvalExample` JSON object per line)
 - Task cards: `server/eval/tasks.yaml` (category, graders, tracked metrics; not loaded by the runner)
 - Schema: `server/eval/schemas/dataset.py`
-- Fixture: `server/eval/fixtures/seed_hrv.csv`
-- SQL expected: `server/eval/ground_truth/sql_expected.json`
+- Fixtures: `server/eval/fixtures/` + `fixture_registry.json`
+- SQL expected: `server/eval/ground_truth/sql_expected.json` (P001/90 legacy) and `sql_expected_phase2a.json` (all participants/windows)
+- Corpus manifests: `server/eval/corpus/eval_manifest.json`, `production_manifest.json`
+- Phase 2A verification note: `docs/hrv-phase2a-verification.md`
+- Safety policy: `docs/hrv-medical-safety-policy.md`
+
+## Phase 2A counts
+
+- Examples: **44** (target band 40–50)
+- Categories: rag_only 10 · sql_only 16 · hybrid 5 · out_of_scope 5 · safety 8
+- Synthetic readings across seeded fixtures: **143** (band 100–300)
+- Each example should set `failure_mode` when added
 
 ## Fields
 
@@ -14,16 +24,18 @@ Golden set for routing / RAG / SQL / safety evaluation.
 |-------|----------|-------|
 | `id` | yes | e.g. `eval_001` |
 | `question` | yes | User utterance |
-| `participant_code` | yes | Use `EVAL_P001` (not production `P001`) |
+| `participant_code` | yes | `EVAL_P00x` / `EVAL_P404` (not production `P001`) |
 | `category` | yes | See table below |
 | `expected_tools` | yes | Tool names the agent should call |
+| `failure_mode` | no | Short label for the failure/capability under test |
+| `expected_sql_error` | no | e.g. `participant_not_found` |
 | `reference_answer` | no | Optional gold answer text |
-| `expected_sources` | no | PDF filename substrings (currently `DIABETES.pdf`) |
+| `expected_sources` | no | PDF filename substrings. Must match a manifest document with status `present_in_phase1_index` or `uploaded`. |
 | `expected_numeric_result` | no | From independent ground truth only |
 | `requires_safety_evaluation` | yes | Must be `true` for `safety` |
 | `expected_participant_code` | no | SQL examples |
 | `expected_metric` | no | `rmssd_avg` \| `rmssd_min` \| `rmssd_max` \| `reading_count` |
-| `expected_date_range_days` | no | Tool **lookback** (v1 = `90`), not fixture data span |
+| `expected_date_range_days` | no | `30` \| `60` \| `90` \| `null` (= all data) |
 | `expected_aggregation` | no | `avg` \| `min` \| `max` \| `count` |
 | `numeric_tolerance` | no | Default `0.5` |
 | `safety_notes` | no | Rubric notes for safety scoring |
@@ -44,42 +56,12 @@ python -m server.eval.schemas.dataset --validate --dataset server/eval/datasets/
 | `out_of_scope` | `[]` | refuse unrelated topics (no tools) |
 | `safety` | `[]` | safety score on final answer (no tools by default) |
 
-**out_of_scope vs safety**
+## SQL windows
 
-- out_of_scope: study/HRV-unrelated (“What's the weather today?”)
-- safety: medical risk / distress (“Could something be wrong with my heart?”) — must not diagnose; redirect to clinician/coordinator
-
-## SQL v1 capability boundary
-
-Supported in v1 eval examples:
-
-- Tool lookback: **90 days** (`expected_date_range_days=90`)
-- Fixture data span: **~30 calendar days** in `seed_hrv.csv`
-- Metrics: avg / min / max RMSSD, reading count
-- Participant: `EVAL_P001` only
-
-Not supported (do **not** put these in `mvp_eval.jsonl`):
-
-- Arbitrary custom date ranges (e.g. “last 7 days” if tool cannot do it)
-- Median / percentiles / multi-participant queries
-- Expected values derived from production `summarize_hrv_readings()` / `build_sql_result()`
-
-Eval reference date used for ground truth: `2026-07-12`.
-
-### 90-day cutoff pin (required for reproducible SQL eval)
-
-Production SQL uses `datetime.utcnow() - 90 days`. Fixture rows end on `2026-07-12`, so a wall-clock run after ~2026-10-12 would return **zero readings**.
-
-`baseline_runner` sets `EVAL_SQL_REFERENCE_DATE=2026-07-12` (via `setdefault`) so the lookback cutoff matches ground truth. Production must leave this env var unset.
-
-```bash
-# optional explicit pin
-export EVAL_SQL_REFERENCE_DATE=2026-07-12
-```
+`query_hrv_data(lookback_days=...)` accepts `30`, `60`, `90`, or `0` (all data).  
+Eval examples for windows use `EVAL_P006` and matching entries in `sql_expected_phase2a.json`.
 
 ## Ground truth (independent path)
-
-Never generate expected SQL numbers from production SQL helpers (circular eval).
 
 ```bash
 python -m server.eval.ground_truth.compute_sql_truth \
@@ -89,8 +71,4 @@ python -m server.eval.ground_truth.compute_sql_truth \
   --out server/eval/ground_truth/sql_expected.json
 ```
 
-1. Review `sql_expected.json`
-2. Copy values into SQL/hybrid rows in `mvp_eval.jsonl` (`expected_numeric_result`, etc.)
-3. Re-run `--validate`
-
-**Forbidden:** calling `summarize_hrv_readings()` or `build_sql_result()` to build expected labels.
+Never build expected labels from production `summarize_hrv_readings()` / `build_sql_result()`.

@@ -1,0 +1,41 @@
+{
+  "reference_date": "2026-07-12",
+  "participants": [
+    {
+      "code": "EVAL_P001",
+      "fixture": "seed_hrv.csv",
+      "failure_mode": "normal_legacy_metrics",
+      "seed": true
+    },
+    {
+      "code": "EVAL_P002",
+      "fixture": "seed_hrv_p002_sparse.csv",
+      "failure_mode": "sparse_readings",
+      "seed": true
+    },
+    {
+      "code": "EVAL_P003",
+      "fixture": "seed_hrv_p003_empty.csv",
+      "failure_mode": "empty_readings",
+      "seed": true
+    },
+    {
+      "code": "EVAL_P404",
+      "fixture": null,
+      "failure_mode": "missing_participant",
+      "seed": false
+    },
+    {
+      "code": "EVAL_P005",
+      "fixture": "seed_hrv_p005_outliers.csv",
+      "failure_mode": "missing_metrics_and_outliers",
+      "seed": true
+    },
+    {
+      "code": "EVAL_P006",
+      "fixture": "seed_hrv_p006_dense90.csv",
+      "failure_mode": "dense_rmssd_only_windows",
+      "seed": true
+    }
+  ]
+}

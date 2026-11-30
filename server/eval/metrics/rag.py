@@ -19,6 +19,29 @@ from dotenv import load_dotenv
 
 load_dotenv(_SERVER_ROOT / ".env")
 
+# Reuse across examples to avoid httpx AsyncClient churn / closed-loop aclose noise.
+_ragas_llm_cache: dict[str, Any] = {}
+_ragas_embeddings: Any | None = None
+
+
+def _get_ragas_llm(groq_key: str, judge_model: str, ChatGroq, LangchainLLMWrapper):
+    key = f"{judge_model}:{bool(groq_key)}"
+    cached = _ragas_llm_cache.get(key)
+    if cached is not None:
+        return cached
+    wrapped = LangchainLLMWrapper(
+        ChatGroq(groq_api_key=groq_key, model_name=judge_model, temperature=0)
+    )
+    _ragas_llm_cache[key] = wrapped
+    return wrapped
+
+
+def _get_ragas_embeddings(get_embed_model, LangchainEmbeddingsWrapper):
+    global _ragas_embeddings
+    if _ragas_embeddings is None:
+        _ragas_embeddings = LangchainEmbeddingsWrapper(get_embed_model())
+    return _ragas_embeddings
+
 
 def _contexts_from_trace(trace: dict[str, Any] | None) -> list[str]:
     if not trace:
@@ -75,8 +98,8 @@ def score_rag(
 
     try:
         from datasets import Dataset
-        from langchain_google_genai import GoogleGenerativeAIEmbeddings
         from langchain_groq import ChatGroq
+        from modules.embed_client import get_embed_model
         from ragas import evaluate
         from ragas.embeddings import LangchainEmbeddingsWrapper
         from ragas.llms import LangchainLLMWrapper
@@ -98,12 +121,8 @@ def score_rag(
         )
 
     judge_model = os.getenv("GROQ_JUDGE_MODEL", os.getenv("GROQ_AGENT_MODEL", "openai/gpt-oss-120b"))
-    llm = LangchainLLMWrapper(
-        ChatGroq(groq_api_key=groq_key, model_name=judge_model, temperature=0)
-    )
-    embeddings = LangchainEmbeddingsWrapper(
-        GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
-    )
+    llm = _get_ragas_llm(groq_key, judge_model, ChatGroq, LangchainLLMWrapper)
+    embeddings = _get_ragas_embeddings(get_embed_model, LangchainEmbeddingsWrapper)
 
     reference = example.reference_answer
     row: dict[str, Any] = {

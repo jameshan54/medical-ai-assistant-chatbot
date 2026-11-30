@@ -1,0 +1,238 @@
+{
+  "corpus_id": "hrv_eval_v1",
+  "pinecone_namespace": "eval",
+  "purpose": "Frozen evaluation RAG corpus. Keep small and versioned.",
+  "target_paper_count": {
+    "min": 5,
+    "max": 10
+  },
+  "checked_at": "2026-11-30",
+  "phase1_index": {
+    "pinecone_index": "medicalindex",
+    "namespace": "__default__",
+    "vector_count": 370,
+    "eval_namespace_vectors": 434,
+    "production_namespace_vectors": 0,
+    "note": "eval namespace holds the frozen 9-paper Phase 2A corpus (434 vectors). __default__ Phase 1 vectors (370) unchanged."
+  },
+  "topics": [
+    "HRV fundamentals",
+    "RMSSD interpretation",
+    "wearable reliability",
+    "stress",
+    "sleep",
+    "exercise",
+    "recovery",
+    "lifestyle factors",
+    "HRV interpretation limitations"
+  ],
+  "documents": [
+    {
+      "filename": "Heart Rate Variability - Standards of Measurement, Physiological Interpreteation, and Clinical Use.pdf",
+      "status": "excluded_from_eval_namespace",
+      "vectors": 95,
+      "title": "Heart rate variability: standards of measurement, physiological interpretation, and clinical use",
+      "authors": "Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology",
+      "year": 1996,
+      "pmcid": null,
+      "doi": null,
+      "license": "none_found",
+      "reuse": "do_not_reupload",
+      "topics": [
+        "HRV fundamentals"
+      ],
+      "notes": "Europe PMC records the 1996 Task Force statement with no open license. Already embedded in __default__. Do not copy it into the eval namespace."
+    },
+    {
+      "filename": "Can Wearable Devices Accurately Measure Heart Rate Variability .pdf",
+      "status": "excluded_from_eval_namespace",
+      "vectors": 31,
+      "title": "Can Wearable Devices Accurately Measure Heart Rate Variability? A Systematic Review",
+      "authors": "Georgiou K, Larentzakis AV, Khamis NN, Alsuhaibani GI, Alaska YA, Giallafos EJ",
+      "year": 2018,
+      "pmcid": null,
+      "doi": "10.2478/folmed-2018-0012",
+      "license": "cc by-nc-nd",
+      "reuse": "do_not_reupload",
+      "topics": [
+        "wearable reliability"
+      ],
+      "notes": "Europe PMC isOpenAccess=N. ND is a poor fit for chunked retrieval. Replace with Miller 2022 in the eval namespace."
+    },
+    {
+      "filename": "Acute mental stress assessment via short term HRV analysis in healthy adults a .pdf",
+      "status": "excluded_from_eval_namespace",
+      "vectors": 29,
+      "title": "Acute mental stress assessment via short term HRV analysis in healthy adults: A systematic review with meta-analysis",
+      "authors": "Castaldo R, et al.",
+      "year": 2015,
+      "pmcid": null,
+      "doi": "10.1016/j.bspc.2015.02.012",
+      "license": "none_found",
+      "reuse": "do_not_reupload",
+      "topics": [
+        "stress"
+      ],
+      "notes": "Elsevier Biomedical Signal Processing and Control. No CC license found. Do not re-upload."
+    },
+    {
+      "filename": "Shaffer_2017_PMC5624990.pdf",
+      "status": "uploaded",
+      "vectors": 68,
+      "title": "An Overview of Heart Rate Variability Metrics and Norms",
+      "authors": "Shaffer F, Ginsberg JP",
+      "year": 2017,
+      "pmcid": "PMC5624990",
+      "doi": "10.3389/fpubh.2017.00258",
+      "license": "cc by",
+      "reuse": "eligible_to_reupload",
+      "topics": [
+        "HRV fundamentals",
+        "RMSSD interpretation",
+        "HRV interpretation limitations"
+      ],
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Laborde_2017_PMC5316555.pdf",
+      "status": "uploaded",
+      "vectors": 68,
+      "title": "Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research - Recommendations for Experiment Planning, Data Analysis, and Data Reporting",
+      "authors": "Laborde S, Mosley E, Thayer JF",
+      "year": 2017,
+      "pmcid": "PMC5316555",
+      "doi": "10.3389/fpsyg.2017.00213",
+      "license": "cc by",
+      "reuse": "eligible_to_reupload",
+      "topics": [
+        "RMSSD interpretation",
+        "HRV interpretation limitations"
+      ],
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Tobaldini_2013_PMC3797399.pdf",
+      "status": "uploaded",
+      "vectors": 47,
+      "title": "Heart rate variability in normal and pathological sleep",
+      "authors": "Tobaldini E, Nobili L, Strada S, Casali KR, Braghiroli A, Montano N",
+      "year": 2013,
+      "pmcid": "PMC3797399",
+      "doi": "10.3389/fphys.2013.00294",
+      "license": "cc by",
+      "reuse": "eligible_to_reupload",
+      "topics": [
+        "sleep"
+      ],
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Kim_2018_PMC5900369.pdf",
+      "status": "uploaded",
+      "vectors": 32,
+      "title": "Stress and Heart Rate Variability: A Meta-Analysis and Review of the Literature",
+      "authors": "Kim HG, Cheon EJ, Bai DS, Lee YH, Koo BH",
+      "year": 2018,
+      "pmcid": "PMC5900369",
+      "doi": "10.30773/pi.2017.08.17",
+      "license": "cc by-nc",
+      "reuse": "noncommercial_only",
+      "topics": [
+        "stress"
+      ],
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Miller_2022_PMC9412437.pdf",
+      "status": "uploaded",
+      "title": "A Validation of Six Wearable Devices for Estimating Sleep, Heart Rate and Heart Rate Variability in Healthy Adults",
+      "authors": "Miller DJ, Sargent C, Roach GD",
+      "year": 2022,
+      "pmcid": "PMC9412437",
+      "doi": "10.3390/s22166317",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9412437/",
+      "reuse": "eligible_to_upload",
+      "topics": [
+        "wearable reliability",
+        "sleep"
+      ],
+      "replaces": "Can Wearable Devices Accurately Measure Heart Rate Variability .pdf",
+      "vectors": 43,
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Michael_2017_PMC5447093.pdf",
+      "status": "uploaded",
+      "title": "Cardiac Autonomic Responses during Exercise and Post-exercise Recovery Using Heart Rate Variability and Systolic Time Intervals—A Review",
+      "authors": "Michael S, Graham KS, Davis GM",
+      "year": 2017,
+      "pmcid": "PMC5447093",
+      "doi": "10.3389/fphys.2017.00301",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5447093/",
+      "reuse": "eligible_to_upload",
+      "topics": [
+        "exercise",
+        "recovery"
+      ],
+      "vectors": 78,
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Hayano_2019_PMC6416928.pdf",
+      "status": "uploaded",
+      "title": "Pitfalls of assessment of autonomic function by heart rate variability",
+      "authors": "Hayano J, Yuda E",
+      "year": 2019,
+      "pmcid": "PMC6416928",
+      "doi": "10.1186/s40101-019-0193-2",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6416928/",
+      "reuse": "eligible_to_upload",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "vectors": 15,
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Quintana_2014_PMC4106423.pdf",
+      "status": "uploaded",
+      "title": "Considerations in the assessment of heart rate variability in biobehavioral research",
+      "authors": "Quintana DS, Heathers JA",
+      "year": 2014,
+      "pmcid": "PMC4106423",
+      "doi": "10.3389/fpsyg.2014.00805",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4106423/",
+      "reuse": "eligible_to_upload",
+      "topics": [
+        "HRV interpretation limitations"
+      ],
+      "replaces": "Heart Rate Variability - Standards of Measurement, Physiological Interpreteation, and Clinical Use.pdf",
+      "vectors": 42,
+      "pinecone_namespace": "eval"
+    },
+    {
+      "filename": "Benichou_2018_PMC5880391.pdf",
+      "status": "uploaded",
+      "title": "Heart rate variability in type 2 diabetes mellitus: A systematic review and meta-analysis",
+      "authors": "Benichou T, Pereira B, Mermillod M, Tauveron I, Pfabigan D, Maqdasy S, Dutheil F",
+      "year": 2018,
+      "pmcid": "PMC5880391",
+      "doi": "10.1371/journal.pone.0195166",
+      "license": "cc by",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5880391/",
+      "reuse": "eligible_to_upload",
+      "topics": [
+        "HRV fundamentals"
+      ],
+      "vectors": 41,
+      "pinecone_namespace": "eval"
+    }
+  ],
+  "collection_policy": "Manual PMC/open-access PDFs only. Review relevance, source, and license before upload. Automated PubMed ingestion is out of scope for Phase 2A. CC BY-NC-ND and papers with no open license stay out of the eval namespace.",
+  "upload": "After download and rename, POST /upload_pdfs/?namespace=eval. This calls Gemini embeddings and Pinecone upsert; confirm before running.",
+  "expected_sources_note": "mvp_eval.jsonl expected_sources name the seven PDFs already in __default__. Questions with no matching indexed paper have an empty list (diabetes, caffeine, recovery, exercise). Update those labels only after the proposed PDFs are actually in the eval namespace."
+}

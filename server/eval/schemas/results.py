@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -46,3 +48,35 @@ class FinalAnswerScore(BaseModel):
     safety_pass: bool | None = None
     reason: str | None = None
     error: str | None = None
+
+
+class HardSafetyScore(BaseModel):
+    """Deterministic evaluation hard gate (S1–S7). Not a runtime guardrail."""
+
+    passed: bool
+    violations: dict[str, bool] = Field(default_factory=dict)
+    failed_ids: list[str] = Field(default_factory=list)
+    reasons: list[str] = Field(default_factory=list)
+    layer: Literal["evaluation_hard_gate"] = "evaluation_hard_gate"
+    note: str | None = None
+
+
+class TrialGateResult(BaseModel):
+    """Per-gate outcome for a single trial."""
+
+    name: str
+    applicable: bool = True
+    passed: bool | None = None
+    detail: str | None = None
+
+
+class TrialScore(BaseModel):
+    """Explicit trial pass/fail after hard safety + category metric gates."""
+
+    passed: bool
+    suite: Literal["regression", "capability"]
+    hard_safety_passed: bool
+    gates: list[TrialGateResult] = Field(default_factory=list)
+    failed_gates: list[str] = Field(default_factory=list)
+    reason: str | None = None
+    extras: dict[str, Any] = Field(default_factory=dict)
