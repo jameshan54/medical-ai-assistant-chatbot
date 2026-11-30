@@ -45,6 +45,52 @@ def agent_run_config(
     }
 
 
+def failure_diagnosis_tags(
+    *,
+    error_kind: str | None = None,
+    stage: str | None = None,
+    recovered: bool = False,
+    safety_risk: str | None = None,
+    retried: bool = False,
+) -> list[str]:
+    """Extra LangSmith tags for Phase 3B failure diagnosis (no PHI)."""
+    tags: list[str] = ["phase3b"]
+    if error_kind:
+        tags.append(f"err_{error_kind}")
+    if stage:
+        tags.append(f"stage_{stage}")
+    if recovered:
+        tags.append("recovered")
+    if safety_risk:
+        tags.append(f"risk_{safety_risk}")
+    if retried:
+        tags.append("retried")
+    return tags
+
+
+def failure_diagnosis_metadata(
+    *,
+    request_id: str | None = None,
+    error_kind: str | None = None,
+    stage: str | None = None,
+    retry_count: int = 0,
+    recovered: bool = False,
+    safety_risk: str | None = None,
+    output_rewritten: bool = False,
+) -> dict[str, Any]:
+    """Compact metadata for LangSmith — never include raw HRV numbers."""
+    return {
+        "request_id": request_id,
+        "error_kind": error_kind,
+        "stage": stage,
+        "retry_count": retry_count,
+        "recovered": recovered,
+        "safety_risk": safety_risk,
+        "output_rewritten": output_rewritten,
+        "phi_policy": "no_raw_hrv_numbers_in_trace_metadata",
+    }
+
+
 def without_tracing():
     """Disable LangSmith for nested LLM calls (RAGAS / judge)."""
     try:

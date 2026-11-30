@@ -40,7 +40,7 @@ if PINECONE_INDEX_NAME not in existing_indexes:
 index = pc.Index(PINECONE_INDEX_NAME)
 
 
-def load_vectorstore(file_paths: list[str]):
+def load_vectorstore(file_paths: list[str], *, namespace: str | None = None):
     """Save uploaded PDFs, split them into chunks, embed chunks, and upsert to Pinecone.
 
     Important evaluation metadata stored per chunk:
@@ -50,7 +50,13 @@ def load_vectorstore(file_paths: list[str]):
     - chunk_id: chunk number within that PDF
     - vector_id: Pinecone vector ID
     - text: exact chunk text used for retrieval/generation
+
+    ``namespace`` defaults to the production Pinecone namespace (see
+    ``modules.pinecone_config``). Pass the eval namespace for evaluation corpora.
     """
+    from modules.pinecone_config import pinecone_namespace
+
+    ns = namespace if namespace is not None else pinecone_namespace(eval_mode=False)
     embed_model = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
     # 1. Load, split, embed, and upsert each PDF
@@ -96,10 +102,10 @@ def load_vectorstore(file_paths: list[str]):
                 time.sleep(30)
 
         # 3. Upsert to Pinecone
-        print("📤 Uploading to Pinecone...")
+        print(f"📤 Uploading to Pinecone namespace={ns!r}...")
         vectors = list(zip(ids, embeddings, metadatas))
         with tqdm(total=len(vectors), desc="Upserting to Pinecone") as progress:
-            index.upsert(vectors=vectors)
+            index.upsert(vectors=vectors, namespace=ns)
             progress.update(len(vectors))
 
-        print(f"✅ Upload complete for {file_path}")
+        print(f"✅ Upload complete for {file_path} (namespace={ns})")
