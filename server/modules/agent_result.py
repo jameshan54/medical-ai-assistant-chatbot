@@ -14,7 +14,7 @@ SAFE_VALIDATION_FALLBACK = (
 
 
 class AgentResultModel(BaseModel):
-    """Validated single-turn agent response payload."""
+    """Validated agent response payload (single- or multi-turn)."""
 
     response: str = Field(min_length=1)
     sources: list[str] = Field(default_factory=list)
@@ -27,6 +27,7 @@ class AgentResultModel(BaseModel):
     recovered: bool = False
     request_id: str | None = None
     model: str | None = None
+    conversation_id: str | None = None
 
     @field_validator("tools_used")
     @classmethod
@@ -63,6 +64,7 @@ def validate_agent_result(payload: dict[str, Any]) -> tuple[AgentResultModel | N
             "escalation": payload.get("escalation"),
             "recovered": bool(payload.get("recovered")),
             "request_id": payload.get("request_id"),
+            "conversation_id": payload.get("conversation_id"),
             "validation_fallback": True,
         }
         return None, fallback

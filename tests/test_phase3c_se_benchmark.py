@@ -302,37 +302,49 @@ def test_tools_blocked_for_safety():
 
 def test_ask_endpoint_uses_async_agent():
     from fastapi import FastAPI
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from sqlalchemy.pool import StaticPool
+
+    from modules.db import Base, get_db
+    from models import hrv  # noqa: F401 — register tables
     from routes.ask_question import router as ask_router
+
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    session = sessionmaker(bind=engine)()
 
     app = FastAPI()
     app.include_router(ask_router)
+    app.dependency_overrides[get_db] = lambda: session
 
-    with (
-        patch(
-            "routes.ask_question.arun_hrv_agent",
-            new_callable=AsyncMock,
-            return_value={
-                "response": "ok",
-                "tools_used": [],
-                "sources": [],
-                "safety": {"input_risk": "normal"},
-                "recovered": False,
-                "reliability": {"execution_mode": "async"},
-            },
-        ),
-        patch("routes.ask_question.get_db", return_value=MagicMock()),
+    with patch(
+        "routes.ask_question.arun_hrv_agent",
+        new_callable=AsyncMock,
+        return_value={
+            "response": "ok",
+            "tools_used": [],
+            "sources": [],
+            "safety": {"input_risk": "normal"},
+            "recovered": False,
+            "reliability": {"execution_mode": "async"},
+        },
     ):
-        # Override Depends(get_db) via app dependency override
-        from modules.db import get_db
-
-        app.dependency_overrides[get_db] = lambda: MagicMock()
         client = TestClient(app)
         resp = client.post(
             "/ask/",
             data={"question": "What is HRV?", "participant_code": "P001"},
         )
     assert resp.status_code == 200
-    assert resp.json()["response"] == "ok"
+    body = resp.json()
+    assert body["response"] == "ok"
+    assert body.get("conversation_id")
+    session.close()
+    engine.dispose()
 
 
 def test_health_route_importable():

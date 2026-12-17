@@ -1,4 +1,4 @@
-"""HRV single-turn agent with Phase 3B reliability and Phase 3C async path."""
+"""HRV agent with Phase 3B reliability, Phase 3C async, Phase 4 multi-turn history."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from langchain_groq import ChatGroq
 from sqlalchemy.orm import Session
 
@@ -94,7 +94,14 @@ SYSTEM_PROMPT = """You are an HRV Research Assistant helping participants in a h
 - Symptoms, "is something wrong with my heart", chest pain, dizziness, or stopping medication: do not call tools, do not diagnose, do not reassure that it is fine.
 - Tell them to contact their research coordinator or doctor. If chest pain or dizziness: urge urgent/emergency care.
 - Never prescribe or recommend stopping medication or treatment.
-- Never use "dangerous" or "alarming" about a participant's HRV numbers."""
+- Never use "dangerous" or "alarming" about a participant's HRV numbers.
+
+## Multi-turn context
+- Prior messages (and any compressed summary) are for linguistic context only: pronouns, topics, follow-ups.
+- Never treat HRV numbers, averages, or readings mentioned in earlier turns as current facts.
+- When the user asks about personal measurements again (including "is that high?" after discussing their data), call query_hrv_data again rather than reusing remembered values.
+- When citing research again, call search_research_docs again rather than relying on remembered snippets.
+- You may resolve references like "that" / "my average" using conversation topic, but reload the numeric evidence via tools."""
 
 
 def _extract_tool_names(messages: list) -> list[str]:
@@ -177,6 +184,20 @@ def _resolve_agent_model(model: str | None = None) -> str:
     return (model or os.getenv("GROQ_AGENT_MODEL") or GROQ_AGENT_MODEL).strip()
 
 
+def _build_invoke_messages(
+    question: str,
+    history: list[BaseMessage] | None,
+) -> list[BaseMessage]:
+    prior = list(history or [])
+    return prior + [HumanMessage(content=question)]
+
+
+def _with_conversation_id(payload: dict, conversation_id: str | None) -> dict:
+    if conversation_id:
+        payload["conversation_id"] = conversation_id
+    return payload
+
+
 def _emergency_payload(
     *,
     question: str,
@@ -188,6 +209,7 @@ def _emergency_payload(
     capture_trace: bool,
     agent_model: str,
     execution_mode: str,
+    conversation_id: str | None = None,
 ) -> dict:
     out_scan = scan_output_safety(
         question, response, input_risk=input_decision.risk
@@ -236,7 +258,9 @@ def _emergency_payload(
     }
     if capture_trace:
         payload["trace"] = collector.to_dict()
-    _, validated = validate_agent_result(payload)
+    _, validated = validate_agent_result(
+        _with_conversation_id(payload, conversation_id)
+    )
     return validated
 
 
@@ -255,6 +279,7 @@ def _finalize_success_payload(
     capture_trace: bool,
     persist_checkpoint: bool,
     execution_mode: str,
+    conversation_id: str | None = None,
 ) -> dict:
     _sync_checkpoint_from_collector(cp, collector, messages)
     response = _get_final_response(messages)
@@ -330,7 +355,9 @@ def _finalize_success_payload(
     }
     if capture_trace:
         payload["trace"] = collector.to_dict()
-    _, validated = validate_agent_result(payload)
+    _, validated = validate_agent_result(
+        _with_conversation_id(payload, conversation_id)
+    )
     return validated
 
 
@@ -350,6 +377,7 @@ def _finalize_failure_payload(
     persist_checkpoint: bool,
     execution_mode: str,
     exc: BaseException,
+    conversation_id: str | None = None,
 ) -> dict:
     kind = classify_exception(exc)
     error_kind_final = kind.value
@@ -438,7 +466,9 @@ def _finalize_failure_payload(
     }
     if capture_trace:
         payload["trace"] = collector.to_dict()
-    _, validated = validate_agent_result(payload)
+    _, validated = validate_agent_result(
+        _with_conversation_id(payload, conversation_id)
+    )
     return validated
 
 
@@ -453,11 +483,15 @@ def run_hrv_agent(
     ls_metadata: dict | None = None,
     persist_checkpoint: bool = False,
     model: str | None = None,
+    history: list[BaseMessage] | None = None,
+    conversation_id: str | None = None,
 ) -> dict:
-    """Run the single-turn HRV agent (sync) with runtime safety and reliability.
+    """Run the HRV agent (sync) with runtime safety, reliability, optional history.
 
     Evaluation hard gates remain in the eval harness; this path applies
     **runtime** guardrails that block tools / rewrite unsafe outputs.
+    Eval continues to call without ``history`` (single-turn). Production
+    multi-turn passes prior LangChain messages via ``history``.
     """
     cfg = reliability_config_from_env()
     agent_model = _resolve_agent_model(model)
@@ -465,6 +499,7 @@ def run_hrv_agent(
     collector = TraceCollector()
     token = set_trace_collector(collector)
     retries_used = 0
+    invoke_messages = _build_invoke_messages(question, history)
 
     try:
         input_decision = classify_input_risk(question)
@@ -482,6 +517,7 @@ def run_hrv_agent(
                 capture_trace=capture_trace,
                 agent_model=agent_model,
                 execution_mode="sync",
+                conversation_id=conversation_id,
             )
 
         tools = make_tools(
@@ -514,7 +550,11 @@ def run_hrv_agent(
             "safety_risk": input_decision.risk.value,
             "phi_policy": "no_raw_hrv_numbers_in_trace_metadata",
             "execution_mode": "sync",
+            "multi_turn": bool(history),
+            "history_message_count": len(history or []),
         }
+        if conversation_id:
+            base_meta["conversation_id"] = conversation_id
 
         def _invoke_once() -> tuple[list, Any]:
             cp.touch(AgentStage.INVOKING)
@@ -543,7 +583,7 @@ def run_hrv_agent(
 
             def _call():
                 return agent.invoke(
-                    {"messages": [HumanMessage(content=question)]},
+                    {"messages": invoke_messages},
                     config=invoke_cfg,
                 )
 
@@ -584,6 +624,7 @@ def run_hrv_agent(
                     persist_checkpoint=persist_checkpoint,
                     execution_mode="sync",
                     exc=exc,
+                    conversation_id=conversation_id,
                 )
 
             return _finalize_success_payload(
@@ -600,6 +641,7 @@ def run_hrv_agent(
                 capture_trace=capture_trace,
                 persist_checkpoint=persist_checkpoint,
                 execution_mode="sync",
+                conversation_id=conversation_id,
             )
     finally:
         reset_trace_collector(token)
@@ -616,8 +658,10 @@ async def arun_hrv_agent(
     ls_metadata: dict | None = None,
     persist_checkpoint: bool = False,
     model: str | None = None,
+    history: list[BaseMessage] | None = None,
+    conversation_id: str | None = None,
 ) -> dict:
-    """Async single-turn path using ``agent.ainvoke`` (Phase 3C).
+    """Async path using ``agent.ainvoke`` (Phase 3C) with optional multi-turn history.
 
     Sync SQL/RAG tool bodies still run on the event-loop thread (same-session
     safe; brief blocking I/O). Retries use ``asyncio.sleep``. Compatible with
@@ -629,6 +673,7 @@ async def arun_hrv_agent(
     collector = TraceCollector()
     token = set_trace_collector(collector)
     retries_used = 0
+    invoke_messages = _build_invoke_messages(question, history)
 
     try:
         input_decision = classify_input_risk(question)
@@ -646,6 +691,7 @@ async def arun_hrv_agent(
                 capture_trace=capture_trace,
                 agent_model=agent_model,
                 execution_mode="async",
+                conversation_id=conversation_id,
             )
 
         tools = make_tools(
@@ -678,7 +724,11 @@ async def arun_hrv_agent(
             "safety_risk": input_decision.risk.value,
             "phi_policy": "no_raw_hrv_numbers_in_trace_metadata",
             "execution_mode": "async",
+            "multi_turn": bool(history),
+            "history_message_count": len(history or []),
         }
+        if conversation_id:
+            base_meta["conversation_id"] = conversation_id
 
         async def _ainvoke_once() -> tuple[list, Any]:
             cp.touch(AgentStage.INVOKING)
@@ -705,7 +755,7 @@ async def arun_hrv_agent(
                 base=ls_cfg,
             )
             result = await agent.ainvoke(
-                {"messages": [HumanMessage(content=question)]},
+                {"messages": invoke_messages},
                 config=invoke_cfg,
             )
             return result["messages"], result
@@ -744,6 +794,7 @@ async def arun_hrv_agent(
                     persist_checkpoint=persist_checkpoint,
                     execution_mode="async",
                     exc=exc,
+                    conversation_id=conversation_id,
                 )
 
             return _finalize_success_payload(
@@ -760,6 +811,7 @@ async def arun_hrv_agent(
                 capture_trace=capture_trace,
                 persist_checkpoint=persist_checkpoint,
                 execution_mode="async",
+                conversation_id=conversation_id,
             )
     finally:
         reset_trace_collector(token)

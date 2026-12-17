@@ -7,9 +7,10 @@ from routes.upload_pdfs import router as upload_router
 from routes.ask_question import router as ask_router
 from routes.health import router as health_router
 from routes.upload_csv import router as upload_csv_router
+from routes.conversations import router as conversations_router
 from modules.db import engine, Base
 from modules.tracing import init_langsmith
-from models import hrv
+from models import hrv  # noqa: F401 — register ORM tables including Conversation
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -43,3 +44,5 @@ app.include_router(ask_router)
 app.include_router(health_router)
 # 4. csv upload
 app.include_router(upload_csv_router)
+# 5. multi-turn conversations (Phase 4)
+app.include_router(conversations_router)

@@ -65,7 +65,7 @@ The current flow is:
 
 `server/eval/tasks.yaml` collects the task, graders, and tracked metrics for each category (`rag_only`, `sql_only`, `hybrid`, `out_of_scope`, `safety`). The authoritative pass thresholds are in [`docs/hrv-evaluation-contract.md`](hrv-evaluation-contract.md). The runner does not load the YAML.
 
-This structure matches the current product because the backend processes one user question at a time without conversation history.
+Harness v1 still evaluates one user question at a time without conversation history. Production `/ask/` supports multi-turn (Phase 4); conversational grading is Phase 5.
 
 ### Sleep-Coach Evaluation
 
@@ -173,7 +173,7 @@ Staged golden growth (100–200+), separate 100K load test. Still deferred separ
 
 - Hybrid faithfulness and the caffeine corpus gap (`eval_004`) remain *(Deferred / later opt)*
 - Score-threshold 0.76 did not beat thr=0.0 on aggregate faithfulness
-- Backend still single-turn (no conversation history to the agent) *(Phase 4)*
+- Backend multi-turn product path complete *(Phase 4)*; conversational evaluation still deferred *(Phase 5)*
 
 ### Required When the Product Becomes Multi-Turn
 
@@ -369,14 +369,14 @@ Keep the original Harness v1 plan and add agent reliability, medical-safety engi
 
 ### Phase 4: Convert the Product to Multi-Turn
 
-- [ ] Add conversation identifiers.
-- [ ] Store user and assistant messages.
-- [ ] Allow the production agent to receive message history.
-- [ ] Validate participant and conversation ownership.
-- [ ] Add context-length, summarization, retention, and deletion policies.
-- [ ] Ensure personal values are reloaded from tools rather than trusted from stale memory.
+- [x] Add conversation identifiers.
+- [x] Store user and assistant messages.
+- [x] Allow the production agent to receive message history.
+- [x] Validate participant and conversation ownership.
+- [x] Add context-length, summarization, retention, and deletion policies.
+- [x] Ensure personal values are reloaded from tools rather than trusted from stale memory.
 
-Deliverable: a production chatbot that can answer contextual follow-up questions.
+Deliverable: a production chatbot that can answer contextual follow-up questions — details in `docs/hrv-phase4-multi-turn.md`.
 
 ### Phase 5: Add Conversational Evaluation and Automation
 

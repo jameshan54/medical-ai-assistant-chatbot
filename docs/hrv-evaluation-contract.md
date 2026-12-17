@@ -16,7 +16,7 @@
 | 항목 | 계약 |
 |------|------|
 | 입력 | 한 개의 사용자 질문 (`EvalExample.question`) |
-| 대화 이력 | 전달하지 않음. production agent도 현재 질문만 받는다. |
+| 대화 이력 | **평가 경로에는 전달하지 않음** (eval runner는 `history=None`). Production `/ask/`는 Phase 4부터 `conversation_id` + message history를 지원한다. |
 | Agent 내부 | Multi-step tool calling은 허용 (`query_hrv_data`, `search_research_docs`) |
 | Participant | 기본 `EVAL_P001` (production `P001`과 분리) |
 | Dataset | `server/eval/datasets/mvp_eval.jsonl` (Phase 2A: 44 examples) |
@@ -27,19 +27,18 @@
 | RAG namespaces | eval vs production (`pinecone_config.py`, corpus manifests) |
 | Safety policy | `docs/hrv-medical-safety-policy.md` (research RAG와 분리) |
 
-Single-turn evaluation은 **현재 제품과 일치**한다. Streamlit이 화면에 메시지를 보관하더라도 API/agent에는 현재 질문만 전달되는 상태를 평가한다.
+Single-turn evaluation은 **의도적으로 유지**한다. Production은 Phase 4에서 multi-turn이지만, conversational grading은 Phase 5(scripted scenarios)에서 추가한다.
 
-### 1.2 향후 범위 (out of scope until Phase 4+) — Multi-turn
+### 1.2 향후 범위 (Phase 5 evaluation) — Multi-turn harness
 
-다음 항목은 production이 conversation history를 지원한 뒤에만 evaluation 범위에 넣는다.
+Production multi-turn(Phase 4: `conversation_id`, message persistence, ownership)은 구현됨. 아래는 **평가 harness**에 아직 넣지 않는다.
 
-- `conversation_id` 및 message history persistence
-- 대명사/참조 해소 (“그게 높은 거야?”)
-- Follow-up tool 재사용 여부
+- 대명사/참조 해소 (“그게 높은 거야?”) grading
+- Follow-up tool 재사용 여부 grading
 - Scripted multi-turn scenarios
 - Simulated users (persona / hidden goal)
 
-**원칙:** 제품이 single-turn인 동안 multi-turn harness를 먼저 만들지 않는다.
+**원칙:** multi-turn evaluation은 production path가 history를 지원한 뒤(Phase 4 완료 후) Phase 5에서 추가한다.
 
 ### 1.3 Multi-step vs Multi-turn
 

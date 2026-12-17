@@ -110,7 +110,7 @@ transcript·report·metadata 저장
 - Runtime input/output guardrails·emergency path·retries/recovery는 Phase 3B에서 추가했다. *(evaluation hard gate와 역할 분리)*
 - Async LLM path·3-LLM benchmark·score-threshold 한 축 최적화는 Phase 3C에서 완료했다. *(hybrid faithfulness·`eval_004` caffeine gap은 여전히 미해결)*
 - Production RAG namespace 업로드·검증, Takeout DB ingestion은 아직 보류다.
-- 현재 backend는 conversation history를 agent에 전달하지 않는다. *(Phase 4)*
+- Production `/ask/`는 conversation history를 agent에 전달한다. *(Phase 4 완료)* 대화형 evaluation은 Phase 5.
 
 ---
 
@@ -466,16 +466,16 @@ EVAL_P001과 Phase 1 baseline은 보존한다. Synthetic evaluation fixture와 �
 
 ### Phase 4: 제품 Multi-Turn 전환
 
-- [ ] `conversation_id`를 추가한다.
-- [ ] User와 assistant message를 저장한다.
-- [ ] Agent가 전체 message history를 받도록 한다.
-- [ ] Participant와 conversation ownership을 검증한다.
-- [ ] Context length 제한을 정의한다.
-- [ ] Conversation summary 정책을 정의한다.
-- [ ] Message retention과 deletion 정책을 정의한다.
-- [ ] 최신 personal data는 기억에 의존하지 않고 tool로 다시 조회하게 한다.
+- [x] `conversation_id`를 추가한다.
+- [x] User와 assistant message를 저장한다.
+- [x] Agent가 전체 message history를 받도록 한다.
+- [x] Participant와 conversation ownership을 검증한다.
+- [x] Context length 제한을 정의한다.
+- [x] Conversation summary 정책을 정의한다.
+- [x] Message retention과 deletion 정책을 정의한다.
+- [x] 최신 personal data는 기억에 의존하지 않고 tool로 다시 조회하게 한다.
 
-**산출물:** 이전 대화를 기억하는 production chatbot
+**산출물:** 이전 대화를 기억하는 production chatbot — 세부: `docs/hrv-phase4-multi-turn.md`
 
 ### Phase 5: 대화형 Evaluation 및 자동화
 

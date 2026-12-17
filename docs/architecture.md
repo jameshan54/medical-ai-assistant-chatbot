@@ -83,9 +83,9 @@ sequenceDiagram
     participant SQL as query_hrv_data
     participant RAG as search_research_docs
 
-    UI->>API: question + participant_code
-    API->>Agent: run_hrv_agent(tags=ask)
-    Agent->>LLM: HumanMessage + tools
+    UI->>API: question + participant_code + optional conversation_id
+    API->>Agent: arun_hrv_agent(history, tags=ask)
+    Agent->>LLM: prior history + HumanMessage + tools
     LLM-->>Agent: tool_calls or final text
     opt SQL
         Agent->>SQL: lookback 90 days
